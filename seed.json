@@ -25,6 +25,12 @@
       "role": "Supreme Founder",
       "image": "/assets/founder.png",
       "url": "https://www.roblox.com/users/2531764033/profile"
+    },
+    {
+      "name": "ZDIA_Blossom",
+      "role": "Head Administrator (HA)",
+      "image": "/assets/blossom.png",
+      "url": "https://www.roblox.com/users/8499786598/profile"
     }
   ],
   "programs": [
@@ -147,7 +153,7 @@
   ],
   "heroMedia": "video",
   "homeStory": "ZDIA brings Roblox players together to learn about technology, online communities and responsible internet use. Members exchange knowledge, discuss ideas and help one another develop good digital habits.\n\nOnline safety is a shared responsibility. We encourage members to verify unfamiliar information, protect their accounts and recognize scams, impersonation and suspicious links.\n\nOur community rejects harassment, bullying, discrimination, privacy violations and manipulation. Members should respect personal boundaries and use appropriate reporting channels when concerns arise.\n\nLeadership comes with accountability. Members are encouraged to communicate clearly, support teammates and make fair decisions regardless of rank.\n\nZDIA supports fair competition and respectful alliances. We aim to resolve disagreements through proper communication and contribute positively to the wider Roblox community.",
-  "contentVersion": 2,
+  "contentVersion": 3,
   "pillars": [
     {
       "title": "Honor",
