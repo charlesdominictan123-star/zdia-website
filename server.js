@@ -8,14 +8,14 @@ fs.mkdirSync(path.dirname(dataFile),{recursive:true});
 if(!fs.existsSync(dataFile))fs.copyFileSync(path.join(root,'seed.json'),dataFile);
 const read=()=>JSON.parse(fs.readFileSync(dataFile,'utf8'));
 function session(req){const token=(req.headers.cookie||'').split(';').map(x=>x.trim()).find(x=>x.startsWith('zdia_session='))?.slice(13);const s=sessions.get(token);if(s&&s.expires>Date.now())return {token,...s};if(token)sessions.delete(token);return null}
-function send(res,status,body,type='application/json'){res.writeHead(status,{'Content-Type':type,'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','X-Frame-Options':'DENY','Referrer-Policy':'strict-origin-when-cross-origin'});res.end(type==='application/json'?JSON.stringify(body):body)}
+function send(res,status,body,type='application/json'){res.writeHead(status,{'Content-Type':type,'Cache-Control':'no-store','X-Content-Type-Options':'nosniff',...(res.zdiaPublic ? {'Content-Security-Policy':"frame-ancestors 'self' https://*.wixstudio.com https://*.wixsite.com https://*.wix.com https://*.wixstatic.com"} : {'X-Frame-Options':'DENY'}),'Referrer-Policy':'strict-origin-when-cross-origin'});res.end(type==='application/json'?JSON.stringify(body):body)}
 async function body(req){let n=0, chunks=[];for await(const c of req){n+=c.length;if(n>5*1024*1024)throw Error('Too large');chunks.push(c)}return JSON.parse(Buffer.concat(chunks).toString()||'{}')}
 function validUrl(s){return typeof s==='string' && (s==='' || /^https:\/\/[^\s]+$/i.test(s))}
 function validate(d){if(!d||typeof d!=='object')return false;for(const k of ['title','tagline','intro','about','contactEmail','joinUrl','robloxUrl','heroImage'])if(typeof d[k]!=='string'||d[k].length>(k==='heroImage'?4500000:12000))return false;
 if(!validUrl(d.joinUrl)||!validUrl(d.robloxUrl)||!(/^(https:\/\/[^\s]+|data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+)?$/i.test(d.heroImage)))return false;
 return Array.isArray(d.leaders)&&d.leaders.length<=30&&d.leaders.every(x=>x&&typeof x.name==='string'&&x.name.length<=100&&typeof x.role==='string'&&x.role.length<=100&&typeof x.image==='string'&&/^(https:\/\/[^\s]+|data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+)?$/i.test(x.image)&&validUrl(x.url))&&Array.isArray(d.programs)&&d.programs.length<=20&&d.programs.every(x=>x&&typeof x.title==='string'&&x.title.length<=100&&typeof x.text==='string'&&x.text.length<=2000)}
 http.createServer(async(req,res)=>{try{
-const u=new URL(req.url,'http://localhost'), p=u.pathname, method=req.method;
+const u=new URL(req.url,'http://localhost'), p=u.pathname, method=req.method; res.zdiaPublic = p === '/';
 if(method==='GET'&&p==='/api/site')return send(res,200,read());
 if(method==='GET'&&(p==='/'||p==='/admin'||p==='/admin/'))return send(res,200,fs.readFileSync(path.join(root,p==='/'?'index.html':'admin.html')),'text/html; charset=utf-8');
 if(method==='GET'&&p==='/api/session'){const s=session(req);return send(res,200,{authenticated:!!s,csrf:s?.csrf})}
