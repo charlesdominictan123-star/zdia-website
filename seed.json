@@ -1,0 +1,48 @@
+{
+  "title": "Zodiac Dianavelle Intelligence Agency",
+  "tagline": "Sharpen your discipline.",
+  "intro": "A disciplined Roblox roleplay community built on respect, leadership, teamwork and responsible play.",
+  "about": "ZDIA is a roleplay organization and clan committed to discipline, creative storytelling and community unity. We help members develop leadership, communication and respect through organized activities.",
+  "contactEmail": "zodiacdianavelleintelligenceag@gmail.com",
+  "joinUrl": "https://docs.google.com/forms/d/e/1FAIpQLScKZ_O6_fXrlGjU0HaFU-bkcynbtHAAt6PaEKJ_-uArKYgmVg/viewform?usp=dialog",
+  "robloxUrl": "https://www.roblox.com/communities/11825217/Zodiac-Dianavelle-Intelligence-Agency#!/about",
+  "heroImage": "",
+  "leaders": [
+    {
+      "name": "Agency leadership",
+      "role": "Supreme Founder",
+      "image": "",
+      "url": ""
+    },
+    {
+      "name": "Command team",
+      "role": "High Command",
+      "image": "",
+      "url": ""
+    },
+    {
+      "name": "Command team",
+      "role": "Commander",
+      "image": "",
+      "url": ""
+    }
+  ],
+  "programs": [
+    {
+      "title": "Roleplay Universe",
+      "text": "Explore character driven stories and agency scenarios."
+    },
+    {
+      "title": "Clan Operations",
+      "text": "Coordinate group activities and community events."
+    },
+    {
+      "title": "Community & Discipline",
+      "text": "Promote respect, privacy and responsible play."
+    },
+    {
+      "title": "Training",
+      "text": "Develop communication, leadership and teamwork."
+    }
+  ]
+}

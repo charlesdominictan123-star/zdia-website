@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ZDIA Admin</title><style>
+*{box-sizing:border-box}body{margin:0;background:#151515;color:#f7ebd2;font:16px/1.5 "Segoe UI",Arial,sans-serif}main{max-width:900px;margin:auto;padding:28px 20px 70px}header{display:flex;align-items:center;justify-content:space-between;gap:12px}h1{color:#e1b85b;letter-spacing:-.04em}a{color:#e1b85b}section,.box{background:#211d16;border:1px solid #68522b;border-radius:10px;padding:20px;margin:18px 0}label{display:block;font-size:14px;color:#e4c98f;margin:12px 0 4px}input,textarea{width:100%;background:#151515;color:#fff2d7;border:1px solid #68522b;border-radius:5px;padding:10px;font:inherit}textarea{min-height:90px;resize:vertical}button{background:#d5a33d;color:#19130a;border:0;border-radius:5px;padding:10px 16px;font:700 14px inherit;cursor:pointer;margin:5px 5px 5px 0}button.secondary{background:#393126;color:#f6e7c8}button.danger{background:#59312b;color:#fff}button:disabled{opacity:.6}fieldset{border:1px solid #68522b;border-radius:6px;margin:12px 0;padding:12px;min-width:0}legend{color:#e1b85b}#status{position:sticky;top:0;background:#302716;padding:10px;border-radius:5px;z-index:2}small{color:#bdb19b}[hidden]{display:none!important}
+</style></head><body><main><header><h1>ZDIA Admin</h1><a href="/">View website ↗</a></header>
+<form id="login" class="box"><h2>Administrator sign in</h2><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required><button>Sign in</button></form>
+<div id="status" role="status" hidden></div>
+<form id="editor" hidden>
+<section><h2>Homepage</h2><div id="general"></div><label>Upload hero image</label><input type="file" accept="image/png,image/jpeg,image/webp" id="heroUpload"><small>PNG, JPEG or WebP, up to 2 MB. Leave blank to keep the current image.</small></section>
+<section><h2>Programs</h2><div id="programs"></div><button type="button" class="secondary" id="addProgram">Add program</button></section>
+<section><h2>Leadership</h2><div id="leaders"></div><button type="button" class="secondary" id="addLeader">Add leader</button></section>
+<button id="save">Save changes</button><button type="button" class="secondary" id="logout">Sign out</button>
+</form></main><script>
+const $=id=>document.getElementById(id);let csrf='',data;
+function status(s){$('status').hidden=false;$('status').textContent=s}
+function field(parent,label,value,change,multi=false){const l=document.createElement('label');l.textContent=label;const n=document.createElement(multi?'textarea':'input');n.value=value||'';l.append(n);parent.append(l);n.oninput=()=>change(n.value);return n}
+function imageUpload(parent,change){const l=document.createElement('label');l.textContent='Upload image';const n=document.createElement('input');n.type='file';n.accept='image/png,image/jpeg,image/webp';l.append(n);parent.append(l);n.onchange=()=>upload(n.files[0],change)}
+function upload(f,change){if(!f)return;if(!['image/png','image/jpeg','image/webp'].includes(f.type)||f.size>2*1024*1024){status('Choose a PNG, JPEG or WebP under 2 MB.');return}const r=new FileReader();r.onload=()=>{change(r.result);status('Image selected. Save changes to publish it.')};r.readAsDataURL(f)}
+function btn(parent,txt,fn){const b=document.createElement('button');b.type='button';b.className='danger';b.textContent=txt;b.onclick=fn;parent.append(b)}
+function lists(){for(const kind of ['programs','leaders']){const root=$(kind);root.replaceChildren();data[kind].forEach((item,i)=>{const f=document.createElement('fieldset'),lg=document.createElement('legend');lg.textContent=(kind==='leaders'?'Leader ':'Program ')+(i+1);f.append(lg);root.append(f);
+for(const k of kind==='leaders'?['name','role','image','url']:['title','text'])field(f,k,item[k],v=>item[k]=v,k==='text');
+if(kind==='leaders')imageUpload(f,v=>{item.image=v;const inputs=f.querySelectorAll('input');inputs[2].value=v});
+btn(f,'Remove',()=>{data[kind].splice(i,1);lists()})})}}
+function show(){const g=$('general');g.replaceChildren();for(const k of ['title','tagline','intro','about','contactEmail','joinUrl','robloxUrl','heroImage'])field(g,k,data[k],v=>data[k]=v,['intro','about'].includes(k));lists();$('login').hidden=true;$('editor').hidden=false}
+async function start(){const s=await fetch('/api/session').then(r=>r.json());if(s.authenticated){csrf=s.csrf;data=await fetch('/api/site').then(r=>r.json());show()}}
+$('login').onsubmit=async e=>{e.preventDefault();try{const r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:$('password').value})});const j=await r.json();if(!r.ok)throw Error(j.error);csrf=j.csrf;$('password').value='';data=await fetch('/api/site').then(r=>r.json());show();status('Signed in.')}catch(e){status(e.message)}};
+$('heroUpload').onchange=()=>upload($('heroUpload').files[0],v=>{data.heroImage=v;$('general').querySelectorAll('input')[7].value=v});
+$('addProgram').onclick=()=>{data.programs.push({title:'New program',text:''});lists()};
+$('addLeader').onclick=()=>{data.leaders.push({name:'New leader',role:'',image:'',url:''});lists()};
+$('editor').onsubmit=async e=>{e.preventDefault();$('save').disabled=true;try{const r=await fetch('/api/site',{method:'PUT',headers:{'Content-Type':'application/json','X-CSRF-Token':csrf},body:JSON.stringify(data)});const j=await r.json();if(!r.ok)throw Error(j.error);status('Changes saved to the website.')}catch(e){status(e.message)}finally{$('save').disabled=false}};
+$('logout').onclick=async()=>{const r=await fetch('/api/logout',{method:'POST',headers:{'X-CSRF-Token':csrf}});if(r.ok)location.reload();else status('Sign out failed.')};
+start().catch(()=>status('Could not load admin session.'));
+</script></body></html>
