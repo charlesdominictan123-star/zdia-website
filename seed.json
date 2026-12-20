@@ -3,12 +3,12 @@
   "brand": "ZDIA",
   "eyebrow": "ROLEPLAY & CLAN NETWORK",
   "tagline": "Sharpen your discipline.",
-  "intro": "A disciplined Roblox roleplay community built on respect, teamwork and responsible play.",
+  "intro": "The Zodiac Dianavelle Intelligence Agency guides Roblox players toward respect, teamwork and responsible behavior. We stand against toxicity, hacking, scams and bullying in roleplay and hangout games.",
   "heroImage": "/assets/hero.png",
   "badgeImage": "/assets/badge.png",
   "aboutImage": "/assets/about.png",
-  "accent": "#d5a340",
-  "background": "#101113",
+  "accent": "#c8921a",
+  "background": "#111113",
   "textColor": "#f5f1e8",
   "font": "system",
   "heroStyle": "full",
@@ -18,7 +18,7 @@
   "about": "The Zodiac Dianavelle Intelligence Agency is a disciplined roleplay organization and elite clan led by the Novel Family under the command of General Selrahc. We bring structure, respect and immersive storytelling to the Roblox community.\n\nOur mission is to help members develop leadership, teamwork and responsible online habits through organized roleplay experiences. We value integrity, unity and precision.",
   "mission": "Create a welcoming, structured environment where members can roleplay, collaborate and grow. We encourage respect, privacy awareness and responsible play.",
   "solutionsIntro": "Explore the divisions and activities that bring the ZDIA roleplay network to life.",
-  "contactIntro": "Have a question about ZDIA? Send a message to the agency team or use the application link to join.",
+  "contactIntro": "Join us and start your mission today.",
   "leaders": [
     {
       "name": "ZDIA_HeneralSelrahc",
@@ -43,6 +43,18 @@
       "role": "Head Administrator",
       "image": "/assets/blossom.png",
       "url": "https://www.roblox.com/users/8499786598/profile"
+    },
+    {
+      "name": "ZDIA_???",
+      "role": "???",
+      "image": "/assets/placeholder.jpg",
+      "url": ""
+    },
+    {
+      "name": "ZDIA_???",
+      "role": "???",
+      "image": "/assets/placeholder.jpg",
+      "url": ""
     }
   ],
   "programs": [
@@ -147,17 +159,18 @@
   ],
   "connected": [
     {
-      "title": "Agency briefings",
-      "text": "Follow community updates and story announcements."
+      "title": "Intelligence Encryption",
+      "text": "Explore secure communications and protected information as part of ZDIA's fictional roleplay stories. Keep real personal information private."
     },
     {
-      "title": "Agent profiles",
-      "text": "Meet the people behind the agency through their Roblox profiles."
+      "title": "Agent Verification",
+      "text": "Member profiles and clear role assignments help the community recognize its participants and maintain an organized roster."
     },
     {
-      "title": "Mission updates",
-      "text": "Stay informed about events and roleplay activities."
+      "title": "Mission Alerts",
+      "text": "Follow agency briefings, event announcements and story updates to stay connected with the roleplay network."
     }
   ],
-  "heroMedia": "video"
+  "heroMedia": "image",
+  "homeStory": "The Zodiac Dianavelle Intelligence Agency was created to guide, educate and develop Roblox players into respectful, disciplined and responsible members of the online community. Our roleplay network combines structured clan activities with immersive storytelling.\n\nMembers learn to communicate clearly, work as a team and take responsibility for their choices. Through organized events and character development, every member can contribute to a welcoming community.\n\nZDIA stands against exploiters, scammers, toxic behavior, harassment and bullying. We encourage members to follow Roblox's rules, respect other players and use official reporting tools when they encounter harmful conduct.\n\nDigital responsibility also matters. We encourage players to protect personal information, recognize suspicious requests and make thoughtful decisions online.\n\nOur goal is to build a community where integrity, respect and discipline guide the experience. Leadership is earned through consistent conduct, teamwork and support for others."
 }

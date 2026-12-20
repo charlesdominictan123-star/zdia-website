@@ -25,6 +25,7 @@ const email=s=>typeof s==='string'&&s.length<=254&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.
 const url=s=>typeof s==='string'&&s.length<=2048&&(s===''||(/^https:\/\//i.test(s)&&!/\s/.test(s)&&(()=>{try{return !!new URL(s).hostname}catch{return false}})()));
 const image=s=>typeof s==='string'&&s.length<=2000000&&(s===''||url(s)||/^\/assets\/(hero\.png|badge\.png|site-icon\.png|mission\.png|about\.png|founder\.png|blossom\.png|placeholder\.jpg)$/.test(s)||/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(s));
 function valid(d){if(!d||typeof d!=='object')return false;for(const k of ['title','brand','eyebrow','tagline','intro','about','mission','solutionsIntro','contactIntro'])if(typeof d[k]!=='string'||d[k].length>12000)return false;
+if(d.homeStory!==undefined&&(typeof d.homeStory!=='string'||d.homeStory.length>12000))return false;
 for(const k of ['heroImage','badgeImage','aboutImage'])if(!image(d[k]))return false;
 for(const k of ['accent','background','textColor'])if(!/^#[0-9a-f]{6}$/i.test(d[k]))return false;
 if(!['video','image'].includes(d.heroMedia)||!['system','serif','mono'].includes(d.font)||!['full','compact'].includes(d.heroStyle)||!email(d.contactEmail)||!url(d.joinUrl)||!url(d.robloxUrl))return false;
@@ -53,9 +54,9 @@ if(typeof b.id!=='string')return send(res,400,{error:'Invalid message'});await s
 }
 if(m==='POST'&&['/api/contact','/api/subscribe'].includes(p)){
 if(!originOK(req))return send(res,403,{error:'Invalid origin'});if(limited(req,'forms',12,600000))return send(res,429,{error:'Please try again later'});const b=await body(req);if(!email(b.email))return send(res,400,{error:'Enter a valid email'});
-if(p==='/api/contact'&&(typeof b.name!=='string'||!b.name.trim()||b.name.length>100||typeof b.message!=='string'||!b.message.trim()||b.message.length>4000))return send(res,400,{error:'Enter your name and message'});
+if(p==='/api/contact'){const validName=x=>typeof x==='string'&&x.trim().length>0&&x.length<=50;if(!validName(b.firstName)||!validName(b.lastName)||typeof b.country!=='string'||!/^[A-Z]{2}$/.test(b.country)||typeof b.phone!=='string'||!/[0-9]/.test(b.phone)||b.phone.length>40||typeof b.message!=='string'||!b.message.trim()||b.message.length>4000)return send(res,400,{error:'Enter your name, country, phone and message'});}
 if(p==='/api/subscribe'&&!b.consent)return send(res,400,{error:'Consent is required'});
-const entry={id:crypto.randomUUID(),type:p==='/api/contact'?'message':'subscription',email:b.email,name:p==='/api/contact'?b.name:'',message:p==='/api/contact'?b.message:'',date:new Date().toISOString()};
+const entry={id:crypto.randomUUID(),type:p==='/api/contact'?'message':'subscription',email:b.email,name:p==='/api/contact'?(b.firstName.trim()+' '+b.lastName.trim()):'',phone:p==='/api/contact'?b.phone:'',country:p==='/api/contact'?b.country:'',message:p==='/api/contact'?b.message:'',date:new Date().toISOString()};
 await serial(async()=>{const a=await readFile('inbox.json',[]);if(entry.type==='subscription'&&a.some(x=>x.type==='subscription'&&x.email.toLowerCase()===entry.email.toLowerCase()))return;a.unshift(entry);if(a.length>1000)throw Error('Inbox full');await writeFile('inbox.json',a)});return send(res,200,{ok:true})}
 return send(res,404,{error:'Not found'});
 }catch(e){console.error('Request failed:',e.message);return send(res,503,{error:'Request could not be completed. Check storage or try again.'})}
