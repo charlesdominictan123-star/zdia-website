@@ -27,14 +27,15 @@ const image=s=>typeof s==='string'&&s.length<=2000000&&(s===''||url(s)||/^\/asse
 function valid(d){if(!d||typeof d!=='object')return false;for(const k of ['title','brand','eyebrow','tagline','intro','about','mission','solutionsIntro','contactIntro'])if(typeof d[k]!=='string'||d[k].length>12000)return false;
 for(const k of ['heroImage','badgeImage','aboutImage'])if(!image(d[k]))return false;
 for(const k of ['accent','background','textColor'])if(!/^#[0-9a-f]{6}$/i.test(d[k]))return false;
-if(!['system','serif','mono'].includes(d.font)||!['full','compact'].includes(d.heroStyle)||!email(d.contactEmail)||!url(d.joinUrl)||!url(d.robloxUrl))return false;
+if(!['video','image'].includes(d.heroMedia)||!['system','serif','mono'].includes(d.font)||!['full','compact'].includes(d.heroStyle)||!email(d.contactEmail)||!url(d.joinUrl)||!url(d.robloxUrl))return false;
 const txt=(s,n)=>typeof s==='string'&&s.length<=n;
 const arr=(a,f)=>Array.isArray(a)&&a.length<=30&&a.every(f);
 return arr(d.leaders,x=>x&&txt(x.name,100)&&txt(x.role,100)&&image(x.image)&&url(x.url))&&['programs','features','why','connected'].every(k=>arr(d[k],x=>x&&txt(x.title,150)&&txt(x.text,3000)))&&arr(d.links,x=>x&&txt(x.label,100)&&url(x.url))&&arr(d.policies,x=>x&&txt(x.title,100)&&url(x.url))&&Array.isArray(d.homeSections)&&d.homeSections.length===5&&new Set(d.homeSections.map(x=>x.id)).size===5&&d.homeSections.every(x=>['features','about','why','connected','recruitment'].includes(x.id)&&typeof x.visible==='boolean')}
-const assets=new Set(['site-icon.png','hero.png','badge.png','mission.png','about.png','founder.png','blossom.png','placeholder.jpg']);
+const assets=new Set(['wallpaper-poster.jpg','site-icon.png','hero.png','badge.png','mission.png','about.png','founder.png','blossom.png','placeholder.jpg']);
 const pages=new Set(['/','/about','/solutions','/contact']);
 http.createServer(async(req,res)=>{try{
 const p=new URL(req.url,'http://localhost').pathname.replace(/\/$/,'')||'/',m=req.method;
+if((m==='GET'||m==='HEAD')&&p==='/media/zdia-wallpaper.mp4'){const file=path.join(root,'zdia-wallpaper.mp4'),size=fs.statSync(file).size;let start=0,end=size-1;const range=req.headers.range;if(range){const match=/^bytes=(\d*)-(\d*)$/.exec(range);if(!match||(!match[1]&&!match[2])){res.writeHead(416,{'Content-Range':'bytes */'+size});return res.end()}if(!match[1])start=Math.max(0,size-Number(match[2]));else{start=Number(match[1]);if(match[2])end=Math.min(end,Number(match[2]))}if(start>end||start>=size){res.writeHead(416,{'Content-Range':'bytes */'+size});return res.end()}}const headers={'Content-Type':'video/mp4','Accept-Ranges':'bytes','Content-Length':end-start+1,'Cache-Control':'public, max-age=86400','X-Content-Type-Options':'nosniff',...(range?{'Content-Range':'bytes '+start+'-'+end+'/'+size}:{})};res.writeHead(range?206:200,headers);if(m==='HEAD')return res.end();return fs.createReadStream(file,{start,end}).pipe(res)}
 if(m==='GET'&&pages.has(p))return send(res,200,fs.readFileSync(path.join(root,'index.html')),'text/html; charset=utf-8');
 if(m==='GET'&&p==='/admin')return send(res,200,fs.readFileSync(path.join(root,'admin.html')),'text/html; charset=utf-8');
 if(m==='GET'&&p.startsWith('/assets/')){const f=p.slice(8);if(assets.has(f))return send(res,200,fs.readFileSync(path.join(root,f)),f.endsWith('.jpg')?'image/jpeg':'image/png')}
