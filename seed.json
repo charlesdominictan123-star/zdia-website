@@ -1,9 +1,9 @@
 {
   "title": "Zodiac Dianavelle Intelligence Agency",
   "brand": "ZDIA",
-  "eyebrow": "ROLEPLAY & CLAN NETWORK",
-  "tagline": "Sharpen your discipline.",
-  "intro": "The Zodiac Dianavelle Intelligence Agency guides Roblox players toward respect, teamwork and responsible behavior. We stand against toxicity, hacking, scams and bullying in roleplay and hangout games.",
+  "eyebrow": "Roblox Alliance & Education Community",
+  "tagline": "Knowledge. Unity. Responsibility.",
+  "intro": "ZDIA is an organized Roblox alliance dedicated to technology education, online safety, responsible leadership and mutual respect. Learn, share knowledge and stand united with the community.",
   "heroImage": "/assets/hero.png",
   "badgeImage": "/assets/badge.png",
   "aboutImage": "/assets/about.png",
@@ -15,82 +15,56 @@
   "contactEmail": "zodiacdianavelleintelligenceag@gmail.com",
   "joinUrl": "https://docs.google.com/forms/d/e/1FAIpQLScKZ_O6_fXrlGjU0HaFU-bkcynbtHAAt6PaEKJ_-uArKYgmVg/viewform?usp=dialog",
   "robloxUrl": "https://www.roblox.com/communities/11825217/Zodiac-Dianavelle-Intelligence-Agency#!/about",
-  "about": "The Zodiac Dianavelle Intelligence Agency is a disciplined roleplay organization and elite clan led by the Novel Family under the command of General Selrahc. We bring structure, respect and immersive storytelling to the Roblox community.\n\nOur mission is to help members develop leadership, teamwork and responsible online habits through organized roleplay experiences. We value integrity, unity and precision.",
-  "mission": "Create a welcoming, structured environment where members can roleplay, collaborate and grow. We encourage respect, privacy awareness and responsible play.",
-  "solutionsIntro": "Explore the divisions and activities that bring the ZDIA roleplay network to life.",
-  "contactIntro": "Join us and start your mission today.",
+  "about": "Zodiac Dianavelle Intelligence Agency (ZDIA) is an organized Roblox alliance founded under the leadership of Supreme Founder Heneral Selrahc. It brings players together to learn about technology, develop leadership and build a respectful, security-conscious community.\n\nMembers share knowledge, practice teamwork and support one another through organized activities. ZDIA values responsible competition, fair treatment and clear accountability at every rank.",
+  "mission": "Our mission is to educate, protect, guide and unite Roblox players through technology awareness, information sharing, responsible leadership, digital safety education and community cooperation.",
+  "solutionsIntro": "Explore the alliance’s educational objectives, community support and leadership development. Each area helps members build knowledge, responsible habits and cooperative skills.",
+  "contactIntro": "Join us and start your mission today, or send the alliance team a question.",
   "leaders": [
     {
-      "name": "ZDIA_HeneralSelrahc",
+      "name": "Heneral Selrahc",
       "role": "Supreme Founder",
       "image": "/assets/founder.png",
       "url": "https://www.roblox.com/users/2531764033/profile"
-    },
-    {
-      "name": "ZDIA_???",
-      "role": "Head Commander",
-      "image": "/assets/placeholder.jpg",
-      "url": ""
-    },
-    {
-      "name": "ZDIA_???",
-      "role": "Commander",
-      "image": "/assets/placeholder.jpg",
-      "url": ""
-    },
-    {
-      "name": "ZDIA_Blossom",
-      "role": "Head Administrator",
-      "image": "/assets/blossom.png",
-      "url": "https://www.roblox.com/users/8499786598/profile"
-    },
-    {
-      "name": "ZDIA_???",
-      "role": "???",
-      "image": "/assets/placeholder.jpg",
-      "url": ""
-    },
-    {
-      "name": "ZDIA_???",
-      "role": "???",
-      "image": "/assets/placeholder.jpg",
-      "url": ""
     }
   ],
   "programs": [
     {
-      "title": "Field Operations",
-      "text": "Story-driven assignments and real-time roleplay scenarios for members who enjoy coordinated missions."
+      "title": "Technology Education & Knowledge Sharing",
+      "text": "Learn about digital tools, online platforms and gaming communities through shared experiences."
     },
     {
-      "title": "Security & Intel",
-      "text": "Explore fictional intelligence gathering, privacy awareness and information handling in agency stories."
+      "title": "Online Safety & Scam Prevention",
+      "text": "Recognize suspicious links, impersonation, phishing and fraudulent transactions. Verify unfamiliar sources."
     },
     {
-      "title": "Communications Unit",
-      "text": "Coordinate briefings, message relays and storyline updates across the community."
+      "title": "Community Awareness & Protection",
+      "text": "Promote awareness of harassment, bullying, manipulation and privacy violations."
     },
     {
-      "title": "Command & Strategy",
-      "text": "Plan events, guide members and keep the agency's roleplay activities organized."
+      "title": "Intelligence & Information Sharing",
+      "text": "Discuss technology, Roblox and digital safety while checking accuracy and sharing responsibly."
+    },
+    {
+      "title": "Leadership, Teamwork & Discipline",
+      "text": "Develop communication, cooperation, strategic thinking and accountable leadership."
+    },
+    {
+      "title": "Fair Competition & Responsible Alliances",
+      "text": "Compete fairly, reject cheating and intimidation, and resolve disagreements through respectful communication."
     }
   ],
   "features": [
     {
-      "title": "Roleplay Universe",
-      "text": "Take on specialized roles and build characters through immersive stories."
+      "title": "Technology Education & Knowledge Sharing",
+      "text": "Learn about digital tools, online platforms and gaming communities through shared experiences."
     },
     {
-      "title": "Clan Operations",
-      "text": "Work together in organized activities, events and group missions."
+      "title": "Online Safety & Scam Prevention",
+      "text": "Recognize suspicious links, impersonation, phishing and fraudulent transactions. Verify unfamiliar sources."
     },
     {
-      "title": "Community & Discipline",
-      "text": "Promote respect, privacy awareness and responsible play."
-    },
-    {
-      "title": "Training & Skill Development",
-      "text": "Build communication, teamwork and leadership through guided activities."
+      "title": "Community Awareness & Protection",
+      "text": "Promote awareness of harassment, bullying, manipulation and privacy violations."
     }
   ],
   "links": [
@@ -145,32 +119,466 @@
   ],
   "why": [
     {
-      "title": "Member support",
-      "text": "A welcoming community where members can ask questions and find guidance."
+      "title": "Privacy",
+      "text": "Protect personal information and respect members’ boundaries."
     },
     {
-      "title": "Privacy awareness",
-      "text": "We encourage members to protect personal information and recognize scams."
+      "title": "Member safety",
+      "text": "Report harassment, bullying, discrimination and scams through appropriate channels."
     },
     {
-      "title": "Fair practices",
-      "text": "Clear expectations and consistent standards help maintain trust across the clan."
+      "title": "Women Safety Protocol",
+      "text": "Treat women with dignity and report harassment, exploitation or unwanted interactions."
     }
   ],
   "connected": [
     {
-      "title": "Intelligence Encryption",
-      "text": "Explore secure communications and protected information as part of ZDIA's fictional roleplay stories. Keep real personal information private."
+      "title": "Knowledge Sharing",
+      "text": "Exchange accurate information about technology and online communities."
     },
     {
-      "title": "Agent Verification",
-      "text": "Member profiles and clear role assignments help the community recognize its participants and maintain an organized roster."
+      "title": "Safety Awareness",
+      "text": "Learn to recognize scams, impersonation and privacy risks."
     },
     {
-      "title": "Mission Alerts",
-      "text": "Follow agency briefings, event announcements and story updates to stay connected with the roleplay network."
+      "title": "Community Support",
+      "text": "Guide fellow members, communicate respectfully and stay informed about alliance activities."
     }
   ],
-  "heroMedia": "image",
-  "homeStory": "The Zodiac Dianavelle Intelligence Agency was created to guide, educate and develop Roblox players into respectful, disciplined and responsible members of the online community. Our roleplay network combines structured clan activities with immersive storytelling.\n\nMembers learn to communicate clearly, work as a team and take responsibility for their choices. Through organized events and character development, every member can contribute to a welcoming community.\n\nZDIA stands against exploiters, scammers, toxic behavior, harassment and bullying. We encourage members to follow Roblox's rules, respect other players and use official reporting tools when they encounter harmful conduct.\n\nDigital responsibility also matters. We encourage players to protect personal information, recognize suspicious requests and make thoughtful decisions online.\n\nOur goal is to build a community where integrity, respect and discipline guide the experience. Leadership is earned through consistent conduct, teamwork and support for others."
+  "heroMedia": "video",
+  "homeStory": "ZDIA brings Roblox players together to learn about technology, online communities and responsible internet use. Members exchange knowledge, discuss ideas and help one another develop good digital habits.\n\nOnline safety is a shared responsibility. We encourage members to verify unfamiliar information, protect their accounts and recognize scams, impersonation and suspicious links.\n\nOur community rejects harassment, bullying, discrimination, privacy violations and manipulation. Members should respect personal boundaries and use appropriate reporting channels when concerns arise.\n\nLeadership comes with accountability. Members are encouraged to communicate clearly, support teammates and make fair decisions regardless of rank.\n\nZDIA supports fair competition and respectful alliances. We aim to resolve disagreements through proper communication and contribute positively to the wider Roblox community.",
+  "contentVersion": 2,
+  "pillars": [
+    {
+      "title": "Honor",
+      "text": "Act honestly, fairly and respectfully. Represent ZDIA with integrity."
+    },
+    {
+      "title": "Discipline",
+      "text": "Follow established rules, stay accountable and make thoughtful decisions."
+    },
+    {
+      "title": "Loyalty",
+      "text": "Support the alliance’s legitimate goals while remaining truthful and principled."
+    },
+    {
+      "title": "Security",
+      "text": "Protect privacy and accounts, respect boundaries and help members recognize online risks."
+    },
+    {
+      "title": "Intelligence",
+      "text": "Keep learning, think critically, verify information and share useful knowledge."
+    }
+  ],
+  "principles": [
+    {
+      "title": "Intelligence",
+      "text": "Think critically, seek knowledge and make informed decisions."
+    },
+    {
+      "title": "Discipline",
+      "text": "Follow established rules and act responsibly."
+    },
+    {
+      "title": "Loyalty",
+      "text": "Stay committed to the alliance’s legitimate goals."
+    },
+    {
+      "title": "Respect",
+      "text": "Treat everyone fairly regardless of rank or identity."
+    },
+    {
+      "title": "Security",
+      "text": "Protect accounts, personal information and privacy."
+    },
+    {
+      "title": "Unity",
+      "text": "Cooperate and support fellow members."
+    },
+    {
+      "title": "Integrity",
+      "text": "Be honest and accountable for your actions."
+    },
+    {
+      "title": "Professionalism",
+      "text": "Maintain appropriate conduct and represent ZDIA with honor."
+    }
+  ],
+  "ranks": [
+    {
+      "group": "Supreme Leadership",
+      "title": "Supreme Founder",
+      "text": "Founds the alliance, establishes its direction and appoints senior leadership."
+    },
+    {
+      "group": "High Command",
+      "title": "Discord Head Commander",
+      "text": "Oversees Discord organization, moderation and communication."
+    },
+    {
+      "group": "High Command",
+      "title": "Head Commander",
+      "text": "Coordinates senior operations, supervises command staff and supports policy enforcement."
+    },
+    {
+      "group": "High Command",
+      "title": "Grand Archivist",
+      "text": "Maintains official records, reports, archives and documentation."
+    },
+    {
+      "group": "High Command",
+      "title": "Commander",
+      "text": "Leads assigned teams or divisions and follows up on responsibilities."
+    },
+    {
+      "group": "Captaincy",
+      "title": "Head Captain",
+      "text": "Supervises captains and reports team progress to command staff."
+    },
+    {
+      "group": "Captaincy",
+      "title": "Vanguard Captain",
+      "text": "Leads assigned initiatives and supports recruitment, training and coordination."
+    },
+    {
+      "group": "Captaincy",
+      "title": "Captain",
+      "text": "Guides a small team and helps members complete assigned duties."
+    },
+    {
+      "group": "Administration",
+      "title": "Administrator",
+      "text": "Assists with moderation, member concerns and administrative duties."
+    },
+    {
+      "group": "Administration",
+      "title": "Coordinator",
+      "text": "Organizes schedules, activities, assignments and team communication."
+    },
+    {
+      "group": "Agents and Members",
+      "title": "Elite Agent",
+      "text": "An experienced member who contributes consistently and may assist with specialized assignments."
+    },
+    {
+      "group": "Agents and Members",
+      "title": "Agent",
+      "text": "An active member who participates and completes assigned tasks."
+    },
+    {
+      "group": "Agents and Members",
+      "title": "Operative",
+      "text": "A developing member learning procedures and supporting basic team activities."
+    },
+    {
+      "group": "Agents and Members",
+      "title": "Initiate",
+      "text": "A new member learning the alliance’s rules, values and expectations."
+    }
+  ],
+  "promotion": [
+    {
+      "title": "Activity & Attendance",
+      "text": "Participate consistently in approved activities, meetings and assigned duties."
+    },
+    {
+      "title": "Knowledge Checks",
+      "text": "Demonstrate understanding of rules, privacy, safety and the chain of command."
+    },
+    {
+      "title": "Practical Assignments",
+      "text": "Complete appropriate tasks such as preparing a safety guide or maintaining records."
+    },
+    {
+      "title": "Teamwork & Support",
+      "text": "Assist members and communicate respectfully."
+    },
+    {
+      "title": "Leadership Assessment",
+      "text": "For leadership roles, demonstrate fair decisions, delegation and accurate reporting."
+    },
+    {
+      "title": "Conduct & Reliability",
+      "text": "Protect confidential information and complete responsibilities on time."
+    }
+  ],
+  "promotionProcess": [
+    {
+      "title": "Eligibility",
+      "text": "Express interest or receive a nomination and meet current-rank expectations."
+    },
+    {
+      "title": "Task Assignment",
+      "text": "An authorized officer assigns an assessment appropriate to the target rank."
+    },
+    {
+      "title": "Completion",
+      "text": "Submit the work and any required evidence by the agreed deadline."
+    },
+    {
+      "title": "Evaluation",
+      "text": "Leadership reviews conduct, teamwork, activity and readiness."
+    },
+    {
+      "title": "Decision",
+      "text": "Leadership communicates the outcome and may provide guidance for improvement."
+    }
+  ],
+  "conduct": [
+    {
+      "group": "Arrogance",
+      "title": "Arrogant",
+      "text": "Acts as though they are superior to others."
+    },
+    {
+      "group": "Arrogance",
+      "title": "Disrespectful",
+      "text": "Shows little respect for fellow members."
+    },
+    {
+      "group": "Arrogance",
+      "title": "Conceited",
+      "text": "Overstates their own abilities or importance."
+    },
+    {
+      "group": "Arrogance",
+      "title": "Egotistical",
+      "text": "Places personal ego above group needs."
+    },
+    {
+      "group": "Arrogance",
+      "title": "Entitled",
+      "text": "Expects special treatment or privileges."
+    },
+    {
+      "group": "Arrogance",
+      "title": "Judgmental",
+      "text": "Unfairly criticizes or looks down on others."
+    },
+    {
+      "group": "Arrogance",
+      "title": "Overbearing",
+      "text": "Imposes opinions or decisions on others."
+    },
+    {
+      "group": "Hostility",
+      "title": "Toxic",
+      "text": "Repeatedly spreads negativity or hostility."
+    },
+    {
+      "group": "Hostility",
+      "title": "Aggressive",
+      "text": "Communicates in a hostile or confrontational way."
+    },
+    {
+      "group": "Hostility",
+      "title": "Provocative",
+      "text": "Deliberately tries to annoy or provoke others."
+    },
+    {
+      "group": "Hostility",
+      "title": "Immature",
+      "text": "Acts irresponsibly and refuses to adjust inappropriate conduct."
+    },
+    {
+      "group": "Hostility",
+      "title": "Insulting",
+      "text": "Uses degrading or offensive language."
+    },
+    {
+      "group": "Hostility",
+      "title": "Harassing",
+      "text": "Repeatedly targets or intimidates someone."
+    },
+    {
+      "group": "Hostility",
+      "title": "Bullying",
+      "text": "Humiliates, intimidates or mistreats another member."
+    },
+    {
+      "group": "Deception",
+      "title": "Manipulative",
+      "text": "Uses pressure or deception to control others."
+    },
+    {
+      "group": "Deception",
+      "title": "Deceitful",
+      "text": "Deliberately lies or misleads."
+    },
+    {
+      "group": "Deception",
+      "title": "Hypocritical",
+      "text": "Demands standards they refuse to follow."
+    },
+    {
+      "group": "Deception",
+      "title": "Gaslighting",
+      "text": "Tries to make someone doubt their experience or judgment."
+    },
+    {
+      "group": "Deception",
+      "title": "Guilt-Tripping",
+      "text": "Uses guilt to pressure another person."
+    },
+    {
+      "group": "Deception",
+      "title": "Backstabbing",
+      "text": "Betrays trust behind another person’s back."
+    },
+    {
+      "group": "Deception",
+      "title": "Gossiping",
+      "text": "Spreads rumors or private matters irresponsibly."
+    },
+    {
+      "group": "Selfishness",
+      "title": "Selfish",
+      "text": "Prioritizes personal interests while disregarding others."
+    },
+    {
+      "group": "Selfishness",
+      "title": "Envious",
+      "text": "Resents another person’s achievements or recognition."
+    },
+    {
+      "group": "Selfishness",
+      "title": "Attention-Seeking",
+      "text": "Constantly demands attention or recognition."
+    },
+    {
+      "group": "Selfishness",
+      "title": "Controlling",
+      "text": "Attempts to dictate what others must do."
+    },
+    {
+      "group": "Selfishness",
+      "title": "Vindictive",
+      "text": "Seeks revenge when challenged."
+    },
+    {
+      "group": "Selfishness",
+      "title": "Narcissistic",
+      "text": "Displays excessive self-importance or entitlement. This is a conduct label, not a diagnosis."
+    },
+    {
+      "group": "Verbal Misconduct",
+      "title": "Threatening",
+      "text": "Uses threats to frighten or silence others."
+    },
+    {
+      "group": "Verbal Misconduct",
+      "title": "Discriminatory",
+      "text": "Treats people unfairly because of identity or background."
+    },
+    {
+      "group": "Verbal Misconduct",
+      "title": "Verbal Abuse",
+      "text": "Uses language intended to degrade or humiliate."
+    },
+    {
+      "group": "Verbal Misconduct",
+      "title": "Sarcastic",
+      "text": "Uses mocking remarks to belittle someone."
+    },
+    {
+      "group": "Verbal Misconduct",
+      "title": "Trash-Talking",
+      "text": "Insults or belittles others during competition."
+    },
+    {
+      "group": "Verbal Misconduct",
+      "title": "Passive-Aggressive",
+      "text": "Expresses hostility indirectly through remarks or actions."
+    },
+    {
+      "group": "Verbal Misconduct",
+      "title": "Flaming",
+      "text": "Sends hostile, insulting or abusive messages."
+    },
+    {
+      "group": "Authority Abuse",
+      "title": "Power-Abusing",
+      "text": "Misuses authority to control or unfairly punish others."
+    },
+    {
+      "group": "Authority Abuse",
+      "title": "Favoritism",
+      "text": "Gives unfair advantages to selected members."
+    },
+    {
+      "group": "Authority Abuse",
+      "title": "Authoritarian",
+      "text": "Demands obedience without fair consideration."
+    },
+    {
+      "group": "Authority Abuse",
+      "title": "Unaccountable",
+      "text": "Refuses responsibility for mistakes or actions."
+    },
+    {
+      "group": "Authority Abuse",
+      "title": "Unprofessional",
+      "text": "Fails to maintain appropriate conduct and standards."
+    },
+    {
+      "group": "Organizational Disruption",
+      "title": "Disloyal",
+      "text": "Betrays legitimate trust or commitments."
+    },
+    {
+      "group": "Organizational Disruption",
+      "title": "Sabotaging",
+      "text": "Intentionally damages another member’s work or group activities."
+    },
+    {
+      "group": "Organizational Disruption",
+      "title": "Disruptive",
+      "text": "Interrupts activities and interferes with group work."
+    },
+    {
+      "group": "Organizational Disruption",
+      "title": "Irresponsible",
+      "text": "Neglects assigned duties or obligations."
+    },
+    {
+      "group": "Organizational Disruption",
+      "title": "Abusive",
+      "text": "Uses actions or influence to harm others."
+    },
+    {
+      "group": "Organizational Disruption",
+      "title": "Uncooperative",
+      "text": "Refuses reasonable teamwork or shared responsibilities."
+    }
+  ],
+  "conductGroups": [
+    {
+      "title": "Arrogance",
+      "text": "Pride, ego and superiority."
+    },
+    {
+      "title": "Hostility",
+      "text": "Anger, provocation and confrontation."
+    },
+    {
+      "title": "Deception",
+      "text": "Dishonesty and manipulation."
+    },
+    {
+      "title": "Selfishness",
+      "text": "Personal interests, envy and unfair control."
+    },
+    {
+      "title": "Verbal Misconduct",
+      "text": "Harmful communication."
+    },
+    {
+      "title": "Authority Abuse",
+      "text": "Misuse of rank and leadership."
+    },
+    {
+      "title": "Organizational Disruption",
+      "text": "Conduct that damages cooperation or commitments."
+    }
+  ]
 }
