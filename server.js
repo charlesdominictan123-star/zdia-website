@@ -1,33 +1,61 @@
-const http=require('http'), fs=require('fs'), path=require('path'), crypto=require('crypto');
-const root=__dirname, dataFile=path.join(root,'data','site.json');
+const http=require('http'),fs=require('fs'),path=require('path'),crypto=require('crypto');
+const root=__dirname,dir=process.env.ZDIA_DATA_DIR||path.join(root,'data');
 const password=process.env.ZDIA_ADMIN_PASSWORD;
-if(!password || password.length<12){console.error('Set ZDIA_ADMIN_PASSWORD to at least 12 characters.');process.exit(1)}
-const hash=s=>crypto.createHash('sha256').update(s).digest();
-const passwordHash=hash(password), sessions=new Map(), attempts=new Map();
-fs.mkdirSync(path.dirname(dataFile),{recursive:true});
-if(!fs.existsSync(dataFile))fs.copyFileSync(path.join(root,'seed.json'),dataFile);
-const read=()=>JSON.parse(fs.readFileSync(dataFile,'utf8'));
-function session(req){const token=(req.headers.cookie||'').split(';').map(x=>x.trim()).find(x=>x.startsWith('zdia_session='))?.slice(13);const s=sessions.get(token);if(s&&s.expires>Date.now())return {token,...s};if(token)sessions.delete(token);return null}
-function send(res,status,body,type='application/json'){res.writeHead(status,{'Content-Type':type,'Cache-Control':'no-store','X-Content-Type-Options':'nosniff',...(res.zdiaPublic ? {'Content-Security-Policy':"frame-ancestors 'self' https://*.wixstudio.com https://*.wixsite.com https://*.wix.com https://*.wixstatic.com"} : {'X-Frame-Options':'DENY'}),'Referrer-Policy':'strict-origin-when-cross-origin'});res.end(type==='application/json'?JSON.stringify(body):body)}
-async function body(req){let n=0, chunks=[];for await(const c of req){n+=c.length;if(n>5*1024*1024)throw Error('Too large');chunks.push(c)}return JSON.parse(Buffer.concat(chunks).toString()||'{}')}
-function validUrl(s){return typeof s==='string' && (s==='' || /^https:\/\/[^\s]+$/i.test(s))}
-function validate(d){if(!d||typeof d!=='object')return false;for(const k of ['title','tagline','intro','about','contactEmail','joinUrl','robloxUrl','heroImage'])if(typeof d[k]!=='string'||d[k].length>(k==='heroImage'?4500000:12000))return false;
-if(!validUrl(d.joinUrl)||!validUrl(d.robloxUrl)||!(/^(https:\/\/[^\s]+|data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+)?$/i.test(d.heroImage)))return false;
-return Array.isArray(d.leaders)&&d.leaders.length<=30&&d.leaders.every(x=>x&&typeof x.name==='string'&&x.name.length<=100&&typeof x.role==='string'&&x.role.length<=100&&typeof x.image==='string'&&/^(https:\/\/[^\s]+|data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+)?$/i.test(x.image)&&validUrl(x.url))&&Array.isArray(d.programs)&&d.programs.length<=20&&d.programs.every(x=>x&&typeof x.title==='string'&&x.title.length<=100&&typeof x.text==='string'&&x.text.length<=2000)}
+if(!password||password.length<12){console.error('Set ZDIA_ADMIN_PASSWORD to at least 12 characters.');process.exit(1)}
+const hash=s=>crypto.createHash('sha256').update(s).digest(), passHash=hash(password), sessions=new Map(), limits=new Map();
+const seed=JSON.parse(fs.readFileSync(path.join(root,'seed.json'),'utf8'));
+const token=process.env.ZDIA_GITHUB_TOKEN, repo=process.env.ZDIA_GITHUB_REPO, branch='zdia-content';
+const remote=!!(token&&repo&&/^[\w.-]+\/[\w.-]+$/.test(repo));
+fs.mkdirSync(dir,{recursive:true});
+async function gh(endpoint,method='GET',data){const r=await fetch('https://api.github.com/repos/'+repo+endpoint,{method,headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json','User-Agent':'ZDIA-editor','X-GitHub-Api-Version':'2022-11-28','Content-Type':'application/json'},...(data?{body:JSON.stringify(data)}:{})});if(!r.ok){const e=Error('Storage request failed');e.status=r.status;throw e}return r.status===204?{}:r.json()}
+let ready;
+async function initRemote(){if(!remote)return;if(!ready)ready=(async()=>{const meta=await gh('');if(!meta.private)throw Error('Storage repository must be private');try{await gh('/git/ref/heads/'+branch)}catch(e){if(e.status!==404)throw e;const ref=await gh('/git/ref/heads/'+encodeURIComponent(meta.default_branch));await gh('/git/refs','POST',{ref:'refs/heads/'+branch,sha:ref.object.sha})}})().catch(e=>{ready=null;throw e});return ready}
+async function readFile(name,fallback){if(remote){await initRemote();try{const f=await gh('/contents/'+name+'?ref='+branch);return JSON.parse(Buffer.from(f.content,'base64').toString('utf8'))}catch(e){if(e.status===404)return structuredClone(fallback);throw e}}const f=path.join(dir,name);return fs.existsSync(f)?JSON.parse(fs.readFileSync(f,'utf8')):structuredClone(fallback)}
+async function writeFile(name,value){const json=JSON.stringify(value,null,2);if(remote){await initRemote();let sha;try{sha=(await gh('/contents/'+name+'?ref='+branch)).sha}catch(e){if(e.status!==404)throw e}await gh('/contents/'+name,'PUT',{message:'Update ZDIA '+name,content:Buffer.from(json).toString('base64'),branch,...(sha?{sha}:{})});return}const f=path.join(dir,name);fs.writeFileSync(f+'.tmp',json);fs.renameSync(f+'.tmp',f)}
+let queue=Promise.resolve();function serial(fn){const p=queue.then(fn);queue=p.catch(()=>{});return p}
+async function site(){const old=await readFile('site.json',seed);return {...seed,...old,...(!old.brand?{brand:seed.brand,heroImage:old.heroImage||seed.heroImage}: {})}}
+function session(req){const t=(req.headers.cookie||'').split(';').map(x=>x.trim()).find(x=>x.startsWith('zdia_session='))?.slice(13);const s=sessions.get(t);if(s&&s.expires>Date.now())return {token:t,...s};if(t)sessions.delete(t);return null}
+function send(res,status,data,type='application/json'){res.writeHead(status,{'Content-Type':type,'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','X-Frame-Options':'SAMEORIGIN','Referrer-Policy':'strict-origin-when-cross-origin','Content-Security-Policy':"frame-ancestors 'self'"});res.end(type==='application/json'?JSON.stringify(data):data)}
+async function body(req){let size=0;const chunks=[];for await(const c of req){size+=c.length;if(size>9*1024*1024)throw Error('Too large');chunks.push(c)}return JSON.parse(Buffer.concat(chunks).toString()||'{}')}
+function originOK(req){try{return !!req.headers.origin&&new URL(req.headers.origin).host===req.headers.host}catch{return false}}
+function authorized(req){const s=session(req);return s&&originOK(req)&&req.headers['x-csrf-token']===s.csrf?s:null}
+function limited(req,key,max,ms){const id=key+':'+req.socket.remoteAddress,now=Date.now();let v=limits.get(id);if(!v||v.until<now){v={count:0,until:now+ms};limits.set(id,v)}v.count++;return v.count>max}
+setInterval(()=>{const n=Date.now();for(const [k,v] of limits)if(v.until<n)limits.delete(k);for(const [k,v] of sessions)if(v.expires<n)sessions.delete(k)},60000).unref();
+const email=s=>typeof s==='string'&&s.length<=254&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s);
+const url=s=>typeof s==='string'&&s.length<=2048&&(s===''||(/^https:\/\//i.test(s)&&!/\s/.test(s)&&(()=>{try{return !!new URL(s).hostname}catch{return false}})()));
+const image=s=>typeof s==='string'&&s.length<=2000000&&(s===''||url(s)||/^\/assets\/(hero\.png|badge\.png|mission\.png|about\.png|founder\.png|blossom\.png|placeholder\.jpg)$/.test(s)||/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(s));
+function valid(d){if(!d||typeof d!=='object')return false;for(const k of ['title','brand','eyebrow','tagline','intro','about','mission','solutionsIntro','contactIntro'])if(typeof d[k]!=='string'||d[k].length>12000)return false;
+for(const k of ['heroImage','badgeImage','aboutImage'])if(!image(d[k]))return false;
+for(const k of ['accent','background','textColor'])if(!/^#[0-9a-f]{6}$/i.test(d[k]))return false;
+if(!['system','serif','mono'].includes(d.font)||!['full','compact'].includes(d.heroStyle)||!email(d.contactEmail)||!url(d.joinUrl)||!url(d.robloxUrl))return false;
+const txt=(s,n)=>typeof s==='string'&&s.length<=n;
+const arr=(a,f)=>Array.isArray(a)&&a.length<=30&&a.every(f);
+return arr(d.leaders,x=>x&&txt(x.name,100)&&txt(x.role,100)&&image(x.image)&&url(x.url))&&['programs','features','why','connected'].every(k=>arr(d[k],x=>x&&txt(x.title,150)&&txt(x.text,3000)))&&arr(d.links,x=>x&&txt(x.label,100)&&url(x.url))&&arr(d.policies,x=>x&&txt(x.title,100)&&url(x.url))&&Array.isArray(d.homeSections)&&d.homeSections.length===5&&new Set(d.homeSections.map(x=>x.id)).size===5&&d.homeSections.every(x=>['features','about','why','connected','recruitment'].includes(x.id)&&typeof x.visible==='boolean')}
+const assets=new Set(['hero.png','badge.png','mission.png','about.png','founder.png','blossom.png','placeholder.jpg']);
+const pages=new Set(['/','/about','/solutions','/contact']);
 http.createServer(async(req,res)=>{try{
-const u=new URL(req.url,'http://localhost'), p=u.pathname, method=req.method; res.zdiaPublic = p === '/';
-if(method==='GET'&&p==='/api/site')return send(res,200,read());
-if(method==='GET'&&(p==='/'||p==='/admin'||p==='/admin/'))return send(res,200,fs.readFileSync(path.join(root,p==='/'?'index.html':'admin.html')),'text/html; charset=utf-8');
-if(method==='GET'&&p==='/api/session'){const s=session(req);return send(res,200,{authenticated:!!s,csrf:s?.csrf})}
-if(method==='POST'&&p==='/api/login'){
-const origin=req.headers.origin;if(!origin||new URL(origin).host!==req.headers.host)return send(res,403,{error:'Invalid origin'});
-const ip=req.socket.remoteAddress, a=attempts.get(ip)||{count:0,until:Date.now()+60000};if(a.until<Date.now()){a.count=0;a.until=Date.now()+60000}if(a.count>=10)return send(res,429,{error:'Try again in one minute'});a.count++;attempts.set(ip,a);
-const b=await body(req);if(typeof b.password!=='string'||!crypto.timingSafeEqual(hash(b.password),passwordHash))return send(res,401,{error:'Incorrect password'});
-attempts.delete(ip);const token=crypto.randomBytes(32).toString('hex'),csrf=crypto.randomBytes(24).toString('hex');sessions.set(token,{csrf,expires:Date.now()+8*3600000});res.setHeader('Set-Cookie','zdia_session='+token+'; HttpOnly; SameSite=Strict; Path=/; Max-Age=28800'+(process.env.ZDIA_SECURE_COOKIE==='1'?'; Secure':''));return send(res,200,{csrf})}
-if((method==='PUT'&&p==='/api/site')||(method==='POST'&&p==='/api/logout')){
-const s=session(req);if(!s||req.headers['x-csrf-token']!==s.csrf||!req.headers.origin||new URL(req.headers.origin).host!==req.headers.host)return send(res,403,{error:'Sign in again'});
+const p=new URL(req.url,'http://localhost').pathname.replace(/\/$/,'')||'/',m=req.method;
+if(m==='GET'&&pages.has(p))return send(res,200,fs.readFileSync(path.join(root,'index.html')),'text/html; charset=utf-8');
+if(m==='GET'&&p==='/admin')return send(res,200,fs.readFileSync(path.join(root,'admin.html')),'text/html; charset=utf-8');
+if(m==='GET'&&p.startsWith('/assets/')){const f=p.slice(8);if(assets.has(f))return send(res,200,fs.readFileSync(path.join(root,f)),f.endsWith('.jpg')?'image/jpeg':'image/png')}
+if(m==='GET'&&p==='/api/site')return send(res,200,await site());
+if(m==='GET'&&p==='/api/session'){const s=session(req);return send(res,200,{authenticated:!!s,csrf:s?.csrf,storage:remote?'GitHub private branch':process.env.ZDIA_DATA_DIR?'Configured disk':'Local instance (may reset)'})}
+if(m==='POST'&&p==='/api/login'){if(!originOK(req))return send(res,403,{error:'Invalid origin'});if(limited(req,'login',12,60000))return send(res,429,{error:'Try again in one minute'});const b=await body(req);if(typeof b.password!=='string'||!crypto.timingSafeEqual(hash(b.password),passHash))return send(res,401,{error:'Incorrect password'});
+const t=crypto.randomBytes(32).toString('hex'),csrf=crypto.randomBytes(24).toString('hex');sessions.set(t,{csrf,expires:Date.now()+28800000});res.setHeader('Set-Cookie','zdia_session='+t+'; HttpOnly; SameSite=Strict; Path=/; Max-Age=28800'+(process.env.ZDIA_SECURE_COOKIE==='1'?'; Secure':''));return send(res,200,{csrf})}
+if(m==='GET'&&p==='/api/inbox'){if(!session(req))return send(res,401,{error:'Sign in again'});return send(res,200,await readFile('inbox.json',[]))}
+if((m==='PUT'&&p==='/api/site')||(m==='POST'&&(p==='/api/logout'||p==='/api/inbox/delete'))){
+const s=authorized(req);if(!s)return send(res,403,{error:'Sign in again'});
 if(p==='/api/logout'){sessions.delete(s.token);res.setHeader('Set-Cookie','zdia_session=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0');return send(res,200,{ok:true})}
-const d=await body(req);if(!validate(d))return send(res,400,{error:'Invalid site content or image URL'});
-fs.copyFileSync(dataFile,dataFile+'.previous');fs.writeFileSync(dataFile+'.tmp',JSON.stringify(d,null,2));fs.renameSync(dataFile+'.tmp',dataFile);return send(res,200,{ok:true})}
+const b=await body(req);
+if(p==='/api/site'){if(!valid(b))return send(res,400,{error:'Check content, links and images before saving'});await serial(()=>writeFile('site.json',b));return send(res,200,{ok:true})}
+if(typeof b.id!=='string')return send(res,400,{error:'Invalid message'});await serial(async()=>{const a=await readFile('inbox.json',[]);await writeFile('inbox.json',a.filter(x=>x.id!==b.id))});return send(res,200,{ok:true})
+}
+if(m==='POST'&&['/api/contact','/api/subscribe'].includes(p)){
+if(!originOK(req))return send(res,403,{error:'Invalid origin'});if(limited(req,'forms',12,600000))return send(res,429,{error:'Please try again later'});const b=await body(req);if(!email(b.email))return send(res,400,{error:'Enter a valid email'});
+if(p==='/api/contact'&&(typeof b.name!=='string'||!b.name.trim()||b.name.length>100||typeof b.message!=='string'||!b.message.trim()||b.message.length>4000))return send(res,400,{error:'Enter your name and message'});
+if(p==='/api/subscribe'&&!b.consent)return send(res,400,{error:'Consent is required'});
+const entry={id:crypto.randomUUID(),type:p==='/api/contact'?'message':'subscription',email:b.email,name:p==='/api/contact'?b.name:'',message:p==='/api/contact'?b.message:'',date:new Date().toISOString()};
+await serial(async()=>{const a=await readFile('inbox.json',[]);if(entry.type==='subscription'&&a.some(x=>x.type==='subscription'&&x.email.toLowerCase()===entry.email.toLowerCase()))return;a.unshift(entry);if(a.length>1000)throw Error('Inbox full');await writeFile('inbox.json',a)});return send(res,200,{ok:true})}
 return send(res,404,{error:'Not found'});
-}catch(e){return send(res,400,{error:'Request could not be processed'})}}).listen(process.env.PORT||3000,'0.0.0.0',()=>console.log('ZDIA running on port '+(process.env.PORT||3000)));
+}catch(e){console.error('Request failed:',e.message);return send(res,503,{error:'Request could not be completed. Check storage or try again.'})}
+}).listen(process.env.PORT||3000,'0.0.0.0',()=>console.log('ZDIA running'));

@@ -1,48 +1,162 @@
 {
   "title": "Zodiac Dianavelle Intelligence Agency",
+  "brand": "ZDIA",
+  "eyebrow": "ROLEPLAY & CLAN NETWORK",
   "tagline": "Sharpen your discipline.",
-  "intro": "A disciplined Roblox roleplay community built on respect, leadership, teamwork and responsible play.",
-  "about": "ZDIA is a roleplay organization and clan committed to discipline, creative storytelling and community unity. We help members develop leadership, communication and respect through organized activities.",
+  "intro": "A disciplined Roblox roleplay community built on respect, teamwork and responsible play.",
+  "heroImage": "/assets/hero.png",
+  "badgeImage": "/assets/badge.png",
+  "aboutImage": "/assets/about.png",
+  "accent": "#d5a340",
+  "background": "#101113",
+  "textColor": "#f5f1e8",
+  "font": "system",
+  "heroStyle": "full",
   "contactEmail": "zodiacdianavelleintelligenceag@gmail.com",
   "joinUrl": "https://docs.google.com/forms/d/e/1FAIpQLScKZ_O6_fXrlGjU0HaFU-bkcynbtHAAt6PaEKJ_-uArKYgmVg/viewform?usp=dialog",
   "robloxUrl": "https://www.roblox.com/communities/11825217/Zodiac-Dianavelle-Intelligence-Agency#!/about",
-  "heroImage": "",
+  "about": "The Zodiac Dianavelle Intelligence Agency is a disciplined roleplay organization and elite clan led by the Novel Family under the command of General Selrahc. We bring structure, respect and immersive storytelling to the Roblox community.\n\nOur mission is to help members develop leadership, teamwork and responsible online habits through organized roleplay experiences. We value integrity, unity and precision.",
+  "mission": "Create a welcoming, structured environment where members can roleplay, collaborate and grow. We encourage respect, privacy awareness and responsible play.",
+  "solutionsIntro": "Explore the divisions and activities that bring the ZDIA roleplay network to life.",
+  "contactIntro": "Have a question about ZDIA? Send a message to the agency team or use the application link to join.",
   "leaders": [
     {
-      "name": "Agency leadership",
+      "name": "ZDIA_HeneralSelrahc",
       "role": "Supreme Founder",
-      "image": "",
+      "image": "/assets/founder.png",
+      "url": "https://www.roblox.com/users/2531764033/profile"
+    },
+    {
+      "name": "ZDIA_???",
+      "role": "Head Commander",
+      "image": "/assets/placeholder.jpg",
       "url": ""
     },
     {
-      "name": "Command team",
-      "role": "High Command",
-      "image": "",
-      "url": ""
-    },
-    {
-      "name": "Command team",
+      "name": "ZDIA_???",
       "role": "Commander",
-      "image": "",
+      "image": "/assets/placeholder.jpg",
       "url": ""
+    },
+    {
+      "name": "ZDIA_Blossom",
+      "role": "Head Administrator",
+      "image": "/assets/blossom.png",
+      "url": "https://www.roblox.com/users/8499786598/profile"
     }
   ],
   "programs": [
     {
+      "title": "Field Operations",
+      "text": "Story-driven assignments and real-time roleplay scenarios for members who enjoy coordinated missions."
+    },
+    {
+      "title": "Security & Intel",
+      "text": "Explore fictional intelligence gathering, privacy awareness and information handling in agency stories."
+    },
+    {
+      "title": "Communications Unit",
+      "text": "Coordinate briefings, message relays and storyline updates across the community."
+    },
+    {
+      "title": "Command & Strategy",
+      "text": "Plan events, guide members and keep the agency's roleplay activities organized."
+    }
+  ],
+  "features": [
+    {
       "title": "Roleplay Universe",
-      "text": "Explore character driven stories and agency scenarios."
+      "text": "Take on specialized roles and build characters through immersive stories."
     },
     {
       "title": "Clan Operations",
-      "text": "Coordinate group activities and community events."
+      "text": "Work together in organized activities, events and group missions."
     },
     {
       "title": "Community & Discipline",
-      "text": "Promote respect, privacy and responsible play."
+      "text": "Promote respect, privacy awareness and responsible play."
     },
     {
-      "title": "Training",
-      "text": "Develop communication, leadership and teamwork."
+      "title": "Training & Skill Development",
+      "text": "Build communication, teamwork and leadership through guided activities."
+    }
+  ],
+  "links": [
+    {
+      "label": "Roblox Community",
+      "url": "https://www.roblox.com/communities/11825217/Zodiac-Dianavelle-Intelligence-Agency#!/about"
+    },
+    {
+      "label": "Facebook",
+      "url": "https://www.facebook.com/profile.php?id=61584079337757"
+    },
+    {
+      "label": "Facebook Group",
+      "url": "https://www.facebook.com/share/g/1AkBM9QQgH/"
+    }
+  ],
+  "policies": [
+    {
+      "title": "Terms & Conditions",
+      "url": "https://zodiacdianavelleinag.wixstudio.com/zdiasiteroleplay/terms-and-conditions"
+    },
+    {
+      "title": "Privacy Policy",
+      "url": "https://zodiacdianavelleinag.wixstudio.com/zdiasiteroleplay/privacy-policy"
+    },
+    {
+      "title": "Accessibility Statement",
+      "url": "https://zodiacdianavelleinag.wixstudio.com/zdiasiteroleplay/accessibility-statement"
+    }
+  ],
+  "homeSections": [
+    {
+      "id": "features",
+      "visible": true
+    },
+    {
+      "id": "about",
+      "visible": true
+    },
+    {
+      "id": "why",
+      "visible": true
+    },
+    {
+      "id": "connected",
+      "visible": true
+    },
+    {
+      "id": "recruitment",
+      "visible": true
+    }
+  ],
+  "why": [
+    {
+      "title": "Member support",
+      "text": "A welcoming community where members can ask questions and find guidance."
+    },
+    {
+      "title": "Privacy awareness",
+      "text": "We encourage members to protect personal information and recognize scams."
+    },
+    {
+      "title": "Fair practices",
+      "text": "Clear expectations and consistent standards help maintain trust across the clan."
+    }
+  ],
+  "connected": [
+    {
+      "title": "Agency briefings",
+      "text": "Follow community updates and story announcements."
+    },
+    {
+      "title": "Agent profiles",
+      "text": "Meet the people behind the agency through their Roblox profiles."
+    },
+    {
+      "title": "Mission updates",
+      "text": "Stay informed about events and roleplay activities."
     }
   ]
 }
