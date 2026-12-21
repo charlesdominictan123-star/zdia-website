@@ -21,10 +21,38 @@
 @media(max-width:650px){#studio:not(.hidden){height:auto;min-height:100dvh;overflow:visible}#studio .layout{display:flex!important;flex-direction:column;overflow:visible}#tabs{display:flex;gap:6px;overflow-x:auto;padding:8px!important;border-right:0}#tabs:before{display:none}#tabs button{white-space:nowrap;width:auto!important;flex:none}#preview{height:55vh!important;min-height:280px;flex:none}#studio .layout>main{overflow:visible;border-left:0;border-top:1px solid #353535}}
 </style>
 
-</head><body>
+<style>/* Site Pages navigation */
+#studio .layout{grid-template-columns:285px minmax(270px,1fr) minmax(360px,1.25fr)}
+#pagesSidebar{background:#f8f8f8;color:#142233;border-right:1px solid #d7dce3;min-width:0;overflow:auto}
+#pageNav{font:13px/1.4 system-ui,Segoe UI,sans-serif}
+.pn-head,.pn-search,.pn-group,.pn-row{display:flex;align-items:center}
+.pn-head{justify-content:space-between;padding:17px 24px;border-bottom:1px solid #ddd;font-size:15px;font-weight:650}
+.pn-actions{display:flex;gap:10px}
+#pageNav button{background:transparent;color:inherit;border:0;border-radius:0;padding:0;cursor:pointer}
+.pn-actions button{font-size:19px;line-height:1}
+.pn-search{padding:12px 24px;gap:12px;border-bottom:1px solid #ddd}
+.pn-search input{width:100%;min-width:0;border:0;border-radius:4px;background:#eceef1;color:#142233;padding:9px}
+.pn-search button{font-size:20px}
+#pageNav .pn-group{width:100%;justify-content:space-between;background:#eceef1;border-bottom:1px solid #d7dce3;padding:12px 24px;font-weight:650;letter-spacing:.07em;text-align:left}
+.pn-row{min-height:36px;padding:0 19px 0 24px;gap:8px}
+.pn-row.selected{background:#d8e5fc;color:#075be5}
+#pageNav .pn-name{flex:1;text-align:left;padding:9px 0;font-size:12px}
+.pn-row:hover{background:#e5ecf8}
+#pageNav .pn-more{padding:5px;font-size:15px}
+.pn-menu{padding:6px 20px 8px 24px;background:#e8edf5;display:flex;gap:12px}
+#settingsNav{border-top:1px solid #d7dce3;padding:12px;color:#142233}
+#settingsNav summary{cursor:pointer;font-weight:600;padding:5px 12px}
+#pagesSidebar #tabs{display:flex;flex-direction:column;gap:4px;padding:8px 0;background:transparent;border:0}
+#pagesSidebar #tabs button{background:#e8edf5;color:#142233;text-align:left;border:0;padding:8px 12px;border-radius:4px}
+#pagesSidebar #tabs button.active{background:#d8e5fc;color:#075be5}
+#pageNav .pn-help{padding:12px 24px;background:#e8edf5}
+@media(max-width:1100px){#studio .layout{grid-template-columns:245px minmax(250px,1fr) minmax(300px,1fr)}}
+@media(max-width:850px){#studio .layout{grid-template-columns:220px minmax(0,1fr)}}
+@media(max-width:600px){#studio .layout{display:block}#pagesSidebar{max-height:45vh}}
+</style></head><body>
 <div id="login" class="login hidden"><div class="brand">ZDIA Studio</div><h1>Editor sign in</h1><form id="loginForm"><label>Admin password<input type="password" name="password" autocomplete="current-password" required></label><button>Sign in</button><p class="status" id="loginStatus" role="status"></p></form><a href="/">Return to website</a></div>
 <div id="studio" class="hidden"><header><div class="bar"><span class="brand">ZDIA Studio</span><a href="/" target="_blank" class="button secondary">Website ↗</a><button class="secondary" id="previewBtn">Preview</button><button id="save">Publish changes</button><button class="secondary" id="logout">Sign out</button></div></header>
-<div class="layout"><aside id="tabs"></aside><main><div class="notice" id="storage"></div><p class="status" id="status" role="status"></p><div id="content"></div></main></div></div>
+<div class="layout"><aside id="pagesSidebar"><div id="pageNav"></div><details id="settingsNav" open><summary>Editor settings</summary><div id="tabs"></div></details></aside><main><div class="notice" id="storage"></div><p class="status" id="status" role="status"></p><div id="content"></div></main></div></div>
 <div class="preview" id="preview"><div class="previewbar"><strong>Live preview</strong><select id="previewRoute"><option value="/">Home</option><option value="/about">About</option><option value="/solutions">Solutions</option><option value="/ranks">Ranks</option><option value="/conduct">Conduct</option><option value="/contact">Contact</option></select><button class="secondary" id="closePreview" style="margin-left:auto">Close</button></div><iframe id="frame" title="Website preview"></iframe></div>
 <script>
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -103,4 +131,83 @@ $('#frame').addEventListener('load',()=>{if(draft)pushPreview()});
 $('#frame').src=$('#previewRoute').value;
 </script>
 
-</body></html>
+<script>(()=>{
+const groups=[
+ ['Main Pages',[['Home','/'],['About','/about'],['Solutions','/solutions'],['Contact','/contact'],['Terms & Conditions','/terms'],['Privacy Policy','/privacy'],['Accessibility Statement','/accessibility'],['Original Home Backup','/home-backup'],['ZDIA Portal','/portal']]],
+ ['Signup & Login',[['Signup (Default)','/signup'],['Login (Default)','/login']]],
+ ['Members Area',[['Join ZDIA','/join']]],
+ ['Additional Pages',[['Ranks','/ranks'],['Conduct','/conduct']]]
+];
+let selected='/', query='', closed=new Set(), menu='', help=false;
+const nav=document.getElementById('pageNav');
+function all(){return [...groups,...(draft?.customPages?.length?[['Custom Pages',draft.customPages.map(p=>[p.title,'/pages/'+p.slug])]]:[])]}
+function label(path){return all().flatMap(g=>g[1]).find(p=>p[1]===path)?.[0]||'Page'}
+function paint(){
+ if(!nav)return;
+ nav.innerHTML='<div class="pn-head"><span>Site Pages</span><span class="pn-actions"><button data-act="help" aria-label="Page help">?</button><button data-act="close" aria-label="Toggle editor settings">×</button></span></div><div class="pn-search"><input aria-label="Search all pages" placeholder="Search all pages..." value="'+esc(query)+'"><button data-act="add" aria-label="Add page">+</button></div><div id="pn-list"></div>';
+ if(help)nav.insertAdjacentHTML('beforeend','<div class="pn-help">Select a page to preview it. Use + to create a page. Open Editor settings to edit content and design, then save changes.</div>');
+ list();
+}
+function list(){
+ const box=nav.querySelector('#pn-list');
+ box.innerHTML=all().map(([group,pages])=>{
+  const filtered=pages.filter(([name])=>name.toLowerCase().includes(query.toLowerCase()));
+  if(!filtered.length)return '';
+  const collapsed=closed.has(group)&&!query;
+  return '<button class="pn-group" data-group="'+esc(group)+'" aria-expanded="'+!collapsed+'"><span>'+esc(group)+'</span><span>'+(collapsed?'▸':'▾')+'</span></button>'+
+   (collapsed?'':filtered.map(([name,path])=>'<div class="pn-row '+(selected===path?'selected':'')+'"><button class="pn-name" data-pathpage="'+esc(path)+'">'+esc(name)+'</button>'+(path==='/'?'<span aria-label="Home page">⌂</span>':'')+'<button class="pn-more" data-menu="'+esc(path)+'" aria-label="Page options">···</button></div>'+(menu===path?'<div class="pn-menu"><button data-act="open">Open preview</button>'+(path.startsWith('/pages/')?'<button data-act="rename">Rename</button><button data-act="delete">Delete</button>':'')+'</div>':'')).join(''));
+ }).join('');
+}
+function options(){
+ const select=document.getElementById('previewRoute');
+ select.innerHTML=all().flatMap(g=>g[1]).map(([name,path])=>'<option value="'+esc(path)+'">'+esc(name)+'</option>').join('');
+ select.value=selected;
+}
+function selectPage(path){
+ selected=path;menu='';options();previewOpen=true;document.body.classList.add('previewing');document.getElementById('preview').classList.add('open');
+ document.getElementById('frame').src=path;
+ const map={'/':'Content','/about':'Content','/solutions':'Content','/contact':'Content','/ranks':'Ranks','/conduct':'Conduct','/home-backup':'Home layout'};
+ tab=map[path]||'Page content';render();paint();
+ if(!map[path])editPage();
+}
+function editPage(){
+ const content=document.getElementById('content');
+ const custom=draft.customPages?.find(p=>'/pages/'+p.slug===selected);
+ draft.pageContent??={};
+ const entry=custom||(draft.pageContent[selected]??={title:label(selected),body:''});
+ content.innerHTML='<section class="panel"><h2>Page content</h2><label>Page title<input id="pn-title" value="'+esc(entry.title)+'"></label><label>Page text<textarea id="pn-body" rows="12">'+esc(entry.body||'')+'</textarea></label><p>Changes appear in the live preview. Save changes to publish.</p></section>';
+ content.querySelector('#pn-title').oninput=e=>{entry.title=e.target.value;if(custom){paint();options()}update()};
+ content.querySelector('#pn-body').oninput=e=>{entry.body=e.target.value;update()};
+}
+nav.addEventListener('input',e=>{if(e.target.matches('input')){query=e.target.value;list()}});
+nav.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b||!draft)return;
+ if(b.dataset.group){closed.has(b.dataset.group)?closed.delete(b.dataset.group):closed.add(b.dataset.group);list();return}
+ if(b.dataset.pathpage){selectPage(b.dataset.pathpage);return}
+ if(b.dataset.menu){menu=menu===b.dataset.menu?'':b.dataset.menu;list();return}
+ switch(b.dataset.act){
+ case 'help':help=!help;paint();break;
+ case 'close':document.getElementById('settingsNav').open=!document.getElementById('settingsNav').open;break;
+ case 'open':selectPage(menu);break;
+ case 'add':{
+  const title=prompt('New page name');if(!title?.trim())return;
+  const base=title.trim().toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60)||'page';
+  let slug=base,n=2;while(draft.customPages?.some(p=>p.slug===slug))slug=base+'-'+n++;
+  (draft.customPages??=[]).push({slug,title:title.trim().slice(0,100),body:''});update();selectPage('/pages/'+slug);break;
+ }
+ case 'rename':{
+  const p=draft.customPages.find(p=>'/pages/'+p.slug===menu);if(!p)return;
+  const title=prompt('Page name',p.title);if(title?.trim()){p.title=title.trim().slice(0,100);update();selectPage(menu)}break;
+ }
+ case 'delete':{
+  if(!confirm('Delete this page?'))return;
+  draft.customPages=draft.customPages.filter(p=>'/pages/'+p.slug!==menu);update();selectPage('/');break;
+ }
+ }
+});
+document.getElementById('previewRoute').addEventListener('change',e=>{selectPage(e.target.value)});
+paint();
+const initialRender=render;
+render=function(){initialRender();if(draft){options();paint();if(tab==='Page content')editPage()}};
+})();
+</script></body></html>

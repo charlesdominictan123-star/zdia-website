@@ -80,10 +80,20 @@ function bindForm(form,url){if(!form)return;form.addEventListener('submit',async
 let observer;
 function observe(){if(observer)observer.disconnect();if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;document.documentElement.classList.add('motion');observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('pending');e.target.classList.add('seen');observer.unobserve(e.target)}}),{threshold:.08});document.querySelectorAll('.reveal,.ghost-title').forEach(el=>{if(el.getBoundingClientRect().top>innerHeight){el.classList.add('pending')}observer.observe(el)});const f=$('#footer');if(f.getBoundingClientRect().top>innerHeight){f.classList.add('curtain-pending');const fo=new IntersectionObserver(es=>{if(es[0].isIntersecting){f.classList.remove('curtain-pending');fo.disconnect()}});fo.observe(f)}}
 function setupVideo(){const v=$('.hero-video'),b=$('.video-toggle');if(!v||!b)return;v.muted=true;const sync=()=>{b.textContent=v.paused?'Play background':'Pause background';b.setAttribute('aria-label',v.paused?'Play background video':'Pause background video')};v.addEventListener('play',sync);v.addEventListener('pause',sync);b.onclick=()=>v.paused?v.play().catch(sync):v.pause();sync();if(!matchMedia('(prefers-reduced-motion: reduce)').matches)v.play().catch(sync)}
+
+function extraPage(s,path){
+ const defaults={'/terms':'Terms & Conditions','/privacy':'Privacy Policy','/accessibility':'Accessibility Statement','/portal':'ZDIA Portal','/signup':'Signup','/login':'Login','/join':'Join ZDIA'};
+ const entry=s.pageContent?.[path]||s.customPages?.find(p=>'/pages/'+p.slug===path);
+ const title=entry?.title||defaults[path];if(!title)return '';
+ const descriptions={'/terms':'Contact ZDIA for the current terms of service.','/privacy':'Contact ZDIA with questions about how your information is handled.','/accessibility':'Contact ZDIA if you need help accessing this website.','/portal':'Access the staff portal or contact ZDIA for assistance.','/signup':'Contact ZDIA to apply for membership.','/login':'Staff can sign in through the admin portal.','/join':'Contact ZDIA to learn how to join.'};
+ const destination=path==='/portal'||path==='/login'?'/admin':'/contact';
+ return '<section class="section shell"><h1>'+esc(title)+'</h1><p style="white-space:pre-wrap">'+esc(entry?.body||descriptions[path]||'')+'</p><a class="pill" href="'+destination+'">'+(destination==='/admin'?'Staff sign in':'Contact ZDIA')+'</a></section>';
+}
+
 function render(){if(!site)return;const s=site;document.title=s.brand+' | '+s.title;$('#brand').textContent=s.brand;const join=$('#navJoin');join.textContent=s.joinLabel||'Join now';join.href=safe(s.joinUrl)||'/contact';if(safe(s.joinUrl)){join.removeAttribute('data-route');join.target='_blank';join.rel='noopener noreferrer'}else{join.setAttribute('data-route','');join.removeAttribute('target')};
 document.documentElement.style.setProperty('--accent',s.accent||'#c8921a');document.documentElement.style.setProperty('--bg',s.background||'#111113');document.documentElement.style.setProperty('--text',s.textColor||'#f8f4eb');document.body.style.fontFamily=s.font==='serif'?'Georgia,serif':s.font==='mono'?'ui-monospace,monospace':'system-ui,-apple-system,Segoe UI,sans-serif';
 document.querySelectorAll('.navlinks a[data-route]').forEach(a=>{a.classList.toggle('active',a.pathname===route);if(a.pathname===route)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
-$('#main').innerHTML=route==='/'?home(s):route==='/about'?about(s):route==='/solutions'?solutions(s):route==='/ranks'?ranks(s):route==='/conduct'?conduct(s):route==='/contact'?contact(s):'<section class="section shell"><h1>Page not found</h1>'+pill('/','Return home')+'</section>';
+$('#main').innerHTML=route==='/'?home(s):route==='/about'?about(s):route==='/solutions'?solutions(s):route==='/ranks'?ranks(s):route==='/conduct'?conduct(s):route==='/contact'?contact(s):route==='/home-backup'?home(s):extraPage(s,route)||'<section class="section shell"><h1>Page not found</h1>'+pill('/','Return home')+'</section>';
 footer(s);bindConduct();bindForm($('#contactForm'),'/api/contact');setupVideo();observe();parallax()}
 document.addEventListener('click',e=>{const a=e.target.closest('a[data-route]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();history.pushState({},'',a.getAttribute('href'));route=location.pathname.replace(/\/$/,'')||'/';$('#navlinks').classList.remove('open');$('#menu').setAttribute('aria-expanded','false');scrollTo({top:0,behavior:'instant'});render()});
 $('#menu').onclick=()=>{const open=$('#navlinks').classList.toggle('open');$('#menu').setAttribute('aria-expanded',String(open))};
@@ -92,4 +102,31 @@ let ticking=false;function parallax(){if(matchMedia('(prefers-reduced-motion: re
 window.addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(()=>{parallax();ticking=false})}},{passive:true});
 window.addEventListener('message',e=>{if(e.origin===location.origin&&e.source===parent&&e.data?.type==='zdia-preview'){site=e.data.site;render()}});
 fetch('/api/site').then(r=>{if(!r.ok)throw Error();return r.json()}).then(s=>{site=s;render();if(parent!==window)parent.postMessage({type:'zdia-ready'},location.origin)}).catch(()=>{$('#main').textContent='The site is temporarily unavailable.'});
-</script></body></html>
+</script>
+<style>
+.zdia-engagement{display:flex;align-items:center;justify-content:center;gap:1rem;flex-wrap:wrap;padding:1rem;color:var(--text,#f8f4eb);font-size:.9rem}
+.zdia-engagement button{border:1px solid var(--accent,#c8921a);border-radius:24px;background:transparent;color:inherit;padding:.5rem 1rem;cursor:pointer;font:inherit}
+.zdia-engagement button[aria-pressed=true]{background:var(--accent,#c8921a);color:#111}
+</style>
+<script>
+(()=>{
+ if(window.self!==window.top)return;
+ const box=document.createElement('div');box.className='zdia-engagement';
+ box.innerHTML='<span>Visits <strong id="zdia-visits">—</strong></span><button type="button" aria-pressed="false">♥ Like <strong id="zdia-likes">—</strong></button><span role="status"></span>';
+ document.body.appendChild(box);
+ const button=box.querySelector('button'),status=box.querySelector('[role=status]');
+ async function request(action){
+  button.disabled=true;
+  try{
+   const response=await fetch('/api/engagement/'+action,{method:'POST'});
+   if(!response.ok)throw Error();
+   const data=await response.json();
+   box.querySelector('#zdia-visits').textContent=Number(data.visits).toLocaleString();
+   box.querySelector('#zdia-likes').textContent=Number(data.likes).toLocaleString();
+   button.setAttribute('aria-pressed',String(data.liked));status.textContent='';
+  }catch{status.textContent='Could not update totals.'}finally{button.disabled=false}
+ }
+ button.addEventListener('click',()=>request('like'));request('visit');
+})();
+</script>
+</body></html>

@@ -36,14 +36,40 @@ if(d.contentVersion!==3||!['pillars','principles','promotion','promotionProcess'
 if(!d.conduct.every(x=>d.conductGroups.some(g=>g.title===x.group)))return false;
 return arr(d.leaders,x=>x&&txt(x.name,100)&&txt(x.role,100)&&image(x.image)&&url(x.url))&&['programs','features','why','connected'].every(k=>arr(d[k],x=>x&&txt(x.title,150)&&txt(x.text,3000)))&&arr(d.links,x=>x&&txt(x.label,100)&&url(x.url))&&arr(d.policies,x=>x&&txt(x.title,100)&&url(x.url))&&Array.isArray(d.homeSections)&&d.homeSections.length===5&&new Set(d.homeSections.map(x=>x.id)).size===5&&d.homeSections.every(x=>['features','about','why','connected','recruitment'].includes(x.id)&&typeof x.visible==='boolean')}
 const assets=new Set(['wallpaper-poster.jpg','site-icon.png','hero.png','badge.png','mission.png','about.png','founder.png','blossom.png','placeholder.jpg']);
-const pages=new Set(['/','/about','/solutions','/contact','/ranks','/conduct']);
+
+function engagementCookie(req,name){
+ const token=crypto.createHmac('sha256',passHash).update('zdia-engagement:'+name).digest('hex');
+ const found=(req.headers.cookie||'').split(';').map(x=>x.trim()).find(x=>x.startsWith(name+'='))?.slice(name.length+1);
+ return {token,present:found===token};
+}
+function setEngagementCookie(res,name,token,age){
+ res.setHeader('Set-Cookie',name+'='+token+'; HttpOnly; SameSite=Lax; Path=/; Max-Age='+age+(process.env.ZDIA_SECURE_COOKIE==='1'?'; Secure':''));
+}
+
+const pages=new Set(['/','/about','/solutions','/contact','/ranks','/conduct','/terms','/privacy','/accessibility','/home-backup','/portal','/signup','/login','/join']);
 http.createServer(async(req,res)=>{try{
 const p=new URL(req.url,'http://localhost').pathname.replace(/\/$/,'')||'/',m=req.method;
 if((m==='GET'||m==='HEAD')&&p==='/media/zdia-wallpaper.mp4'){const file=path.join(root,'zdia-wallpaper.mp4'),size=fs.statSync(file).size;let start=0,end=size-1;const range=req.headers.range;if(range){const match=/^bytes=(\d*)-(\d*)$/.exec(range);if(!match||(!match[1]&&!match[2])){res.writeHead(416,{'Content-Range':'bytes */'+size});return res.end()}if(!match[1])start=Math.max(0,size-Number(match[2]));else{start=Number(match[1]);if(match[2])end=Math.min(end,Number(match[2]))}if(start>end||start>=size){res.writeHead(416,{'Content-Range':'bytes */'+size});return res.end()}}const headers={'Content-Type':'video/mp4','Accept-Ranges':'bytes','Content-Length':end-start+1,'Cache-Control':'public, max-age=86400','X-Content-Type-Options':'nosniff',...(range?{'Content-Range':'bytes '+start+'-'+end+'/'+size}:{})};res.writeHead(range?206:200,headers);if(m==='HEAD')return res.end();return fs.createReadStream(file,{start,end}).pipe(res)}
 if(m==='GET'&&p==='/fonts/montserrat.woff2'){res.writeHead(200,{'Content-Type':'font/woff2','Cache-Control':'public, max-age=86400','X-Content-Type-Options':'nosniff'});return res.end(fs.readFileSync(path.join(root,'montserrat.woff2')))}
-if(m==='GET'&&pages.has(p))return send(res,200,fs.readFileSync(path.join(root,'index.html')),'text/html; charset=utf-8');
+if(m==='GET'&&(pages.has(p)||/^\/pages\/[a-z0-9-]{1,80}$/.test(p)))return send(res,200,fs.readFileSync(path.join(root,'index.html')),'text/html; charset=utf-8');
 if(m==='GET'&&p==='/admin')return send(res,200,fs.readFileSync(path.join(root,'admin.html')),'text/html; charset=utf-8');
 if(m==='GET'&&p.startsWith('/assets/')){const f=p.slice(8);if(assets.has(f))return send(res,200,fs.readFileSync(path.join(root,f)),f.endsWith('.jpg')?'image/jpeg':'image/png')}
+
+if(m==='POST'&&(p==='/api/engagement/visit'||p==='/api/engagement/like')){
+ if(!originOK(req))return send(res,403,{error:'Invalid origin'});
+ if(limited(req,'engagement',1200,60000))return send(res,429,{error:'Try again later'});
+ const visit=p.endsWith('/visit'), name=visit?'zdia_visit':'zdia_like', cookie=engagementCookie(req,name);
+ const changed=visit?!cookie.present:true;
+ const counts=await serial(async()=>{
+  const c=await readFile('engagement.json',{visits:0,likes:0});
+  if(changed){if(visit)c.visits++;else c.likes=Math.max(0,c.likes+(cookie.present?-1:1));await writeFile('engagement.json',c)}
+  return c;
+ });
+ const active=visit||!cookie.present;
+ if(changed)setEngagementCookie(res,name,active?cookie.token:'',active?(visit?1800:31536000):0);
+ return send(res,200,{...counts,liked:visit?engagementCookie(req,'zdia_like').present:active});
+}
+
 if(m==='GET'&&p==='/api/site')return send(res,200,await site());
 if(m==='GET'&&p==='/api/session'){const s=session(req);return send(res,200,{authenticated:!!s,csrf:s?.csrf,storage:remote?'GitHub private branch':process.env.ZDIA_DATA_DIR?'Configured disk':'Local instance (may reset)'})}
 if(m==='POST'&&p==='/api/login'){if(!originOK(req))return send(res,403,{error:'Invalid origin'});if(limited(req,'login',12,60000))return send(res,429,{error:'Try again in one minute'});const b=await body(req);if(typeof b.password!=='string'||!crypto.timingSafeEqual(hash(b.password),passHash))return send(res,401,{error:'Incorrect password'});
