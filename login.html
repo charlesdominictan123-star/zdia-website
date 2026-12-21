@@ -4,15 +4,25 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Login | ZDIA</title>
 <link rel="stylesheet" href="/login.css">
-</head>
+<style>
+.auth-tabs{display:flex;justify-content:center;gap:5px;padding:5px;margin:12px auto 20px;border:1px solid #c9a45155;border-radius:15px;background:#110f0d55}
+.auth-tabs a,.auth-tabs button{flex:1;border:1px solid transparent;border-radius:10px;padding:9px 5px;background:transparent;color:#f0d692;font:inherit;font-size:13px;text-decoration:none;text-align:center;cursor:pointer;transition:background .25s,border-color .25s,transform .25s}
+.auth-tabs a:hover,.auth-tabs button:hover,.auth-tabs button:focus-visible{background:#c9a45133;border-color:#d6b96a88;transform:translateY(-2px)}
+.card{background:linear-gradient(145deg,#201b16bb,#090909b8)!important;border:1px solid #cba65c99!important;box-shadow:0 24px 75px #0008,inset 0 1px 0 #f8dfa344!important;backdrop-filter:blur(22px);animation:glassIn .55s ease both}
+@keyframes glassIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+header nav{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(10px,2.5vw,38px)}
+header nav a{color:#f5dfac;text-decoration:none;transition:color .2s,transform .2s}
+header nav a:hover{color:#fff0c2;transform:translateY(-2px)}
+@media(prefers-reduced-motion:reduce){.card{animation:none}.auth-tabs a,.auth-tabs button,header nav a{transition:none}}
+</style></head>
 <body>
 <div class="scene" aria-hidden="true"><video autoplay muted loop playsinline poster="/wallpaper-poster.jpg"><source src="/media/zdia-wallpaper.mp4" type="video/mp4"></video></div>
-<header><a class="brand" href="/">ZDIA <span>STUDIO</span></a><nav aria-label="Main navigation"><a href="/#home">Home</a><a href="/#solutions">Service</a><a href="/#contact">Contact</a><a href="/#about">About</a><button type="button" class="nav-login" data-mode="login">Login</button></nav></header>
+<header><nav aria-label="Main navigation"><a href="/#home">Home</a><a href="/#about">About</a><a href="/#solutions">Solutions</a><a href="/#ranks">Ranks</a><a href="/#conduct">Conduct</a><a href="/#contact">Contact</a><a href="/#join">Join Now</a></nav></header>
 <main>
 <section class="card" aria-labelledby="title">
 <button class="close" type="button" aria-label="Close login">×</button>
-<div class="eyebrow">ZDIA STUDIO</div>
-<h1 id="title">Login</h1>
+
+<h1 id="title">Login</h1><div class="auth-tabs" aria-label="Account options"><button type="button" data-mode="login">Login</button><a href="/admin">Administrator</a><button type="button" data-mode="register">Register</button></div>
 <p id="subtitle">Access your ZDIA account.</p>
 <form id="account-form">
 <label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
