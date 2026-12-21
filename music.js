@@ -43,3 +43,10 @@
     else play();
   });
 })();
+
+
+;(()=>{if(window.top!==window.self)return;let overlay=null,previous=null;
+function close(){if(!overlay)return;overlay.remove();overlay=null;if(previous&&previous.isConnected)previous.focus();}
+window.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;const u=new URL(a.href,location.href);if(u.origin!==location.origin||u.pathname!=='/member-login')return;e.preventDefault();e.stopImmediatePropagation();if(overlay)return;previous=a;overlay=document.createElement('iframe');overlay.title='ZDIA account login';overlay.src='/member-login?embed=1';Object.assign(overlay.style,{position:'fixed',inset:'0',width:'100%',height:'100%',border:'0',zIndex:'2147483647',background:'#0b0a08'});document.body.append(overlay);overlay.focus();},true);
+window.addEventListener('message',e=>{if(!overlay||e.origin!==location.origin||e.source!==overlay.contentWindow)return;if(e.data?.type==='zdia-login-close')close();if(e.data?.type==='zdia-login-navigate'&&['#home','#solutions','#contact','#about'].includes(e.data.hash)){const hash=e.data.hash;close();location.hash=hash;}});
+})();

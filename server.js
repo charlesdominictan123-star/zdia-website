@@ -73,6 +73,13 @@ if(m==='POST'&&(p==='/api/engagement/visit'||p==='/api/engagement/like')){
 
 if(m==='GET'&&p==='/api/site')return send(res,200,await site());
 if(m==='GET'&&p==='/api/session'){const s=session(req);return send(res,200,{authenticated:!!s,csrf:s?.csrf,storage:remote?'GitHub private branch':process.env.ZDIA_DATA_DIR?'Configured disk':'Local instance (may reset)'})}
+
+if(p.startsWith('/api/account/'))return accountHandler(req,res,m,p);
+if(m==='GET'&&['/member-login','/login.css','/login.js'].includes(p)){
+ const file=p==='/member-login'?'login.html':p.slice(1);
+ const type=file.endsWith('.html')?'text/html; charset=utf-8':file.endsWith('.css')?'text/css; charset=utf-8':'text/javascript; charset=utf-8';
+ res.writeHead(200,{'Content-Type':type});return res.end(require('fs').readFileSync(require('path').join(__dirname,file)));
+}
 if(m==='POST'&&p==='/api/login'){if(!originOK(req))return send(res,403,{error:'Invalid origin'});if(limited(req,'login',12,60000))return send(res,429,{error:'Try again in one minute'});const b=await body(req);if(typeof b.password!=='string'||!crypto.timingSafeEqual(hash(b.password),passHash))return send(res,401,{error:'Incorrect password'});
 const t=crypto.randomBytes(32).toString('hex'),csrf=crypto.randomBytes(24).toString('hex');sessions.set(t,{csrf,expires:Date.now()+28800000});res.setHeader('Set-Cookie','zdia_session='+t+'; HttpOnly; SameSite=Strict; Path=/; Max-Age=28800'+(process.env.ZDIA_SECURE_COOKIE==='1'?'; Secure':''));return send(res,200,{csrf})}
 if(m==='GET'&&p==='/api/inbox'){if(!session(req))return send(res,401,{error:'Sign in again'});return send(res,200,await readFile('inbox.json',[]))}
@@ -92,3 +99,5 @@ await serial(async()=>{const a=await readFile('inbox.json',[]);if(entry.type==='
 return send(res,404,{error:'Not found'});
 }catch(e){console.error('Request failed:',e.message);return send(res,503,{error:'Request could not be completed. Check storage or try again.'})}
 }).listen(process.env.PORT||3000,process.env.ZDIA_HOST||'0.0.0.0',()=>console.log('ZDIA running'));
+
+const accountHandler=require('./accounts.cjs')({send,body,originOK,limited,readFile,writeFile,serial});
