@@ -130,28 +130,20 @@ fetch('/api/site').then(r=>{if(!r.ok)throw Error();return r.json()}).then(s=>{si
 })();
 </script>
 
-<audio id="zdia-music" src="/media/zdia-background.mp3" loop preload="none"></audio>
-<button id="zdia-sound" type="button" aria-pressed="false" style="position:fixed;left:16px;bottom:16px;z-index:9999;border:1px solid #ffffff55;border-radius:24px;padding:10px 16px;background:#15151de8;color:white;font:inherit;cursor:pointer">♫ Sound off</button>
+<audio id="zdia-music" src="/media/zdia-background.mp3" autoplay loop preload="auto" hidden></audio>
 <script>
 (() => {
   const audio = document.getElementById('zdia-music');
-  const button = document.getElementById('zdia-sound');
   audio.volume = 0.35;
-  function sync() {
-    const playing = !audio.paused;
-    button.textContent = playing ? '♫ Sound on' : '♫ Sound off';
-    button.setAttribute('aria-pressed', String(playing));
-    button.setAttribute('aria-label', playing ? 'Pause background music' : 'Play background music');
-  }
-  audio.addEventListener('playing', sync);
-  audio.addEventListener('pause', sync);
-  audio.addEventListener('error', sync);
-  button.addEventListener('click', () => {
-    if (audio.paused) audio.play().catch(sync);
-    else audio.pause();
+  const resume = () => {
+    if (audio.paused) audio.play().catch(() => {});
+  };
+  resume();
+  document.addEventListener('pointerdown', resume, {passive: true});
+  document.addEventListener('keydown', resume);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) resume();
   });
-  sync();
-  audio.play().catch(sync);
 })();
 </script>
 </body></html>
