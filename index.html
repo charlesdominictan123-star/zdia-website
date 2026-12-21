@@ -95,7 +95,7 @@ document.documentElement.style.setProperty('--accent',s.accent||'#c8921a');docum
 document.querySelectorAll('.navlinks a[data-route]').forEach(a=>{a.classList.toggle('active',a.pathname===route);if(a.pathname===route)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
 $('#main').innerHTML=route==='/'?home(s):route==='/about'?about(s):route==='/solutions'?solutions(s):route==='/ranks'?ranks(s):route==='/conduct'?conduct(s):route==='/contact'?contact(s):route==='/home-backup'?home(s):extraPage(s,route)||'<section class="section shell"><h1>Page not found</h1>'+pill('/','Return home')+'</section>';
 footer(s);bindConduct();bindForm($('#contactForm'),'/api/contact');setupVideo();observe();parallax()}
-document.addEventListener('click',e=>{const a=e.target.closest('a[data-route]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();history.pushState({},'',a.getAttribute('href'));route=location.pathname.replace(/\/$/,'')||'/';$('#navlinks').classList.remove('open');$('#menu').setAttribute('aria-expanded','false');scrollTo({top:0,behavior:'instant'});render()});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||a.target||a.hasAttribute('download'))return;const url=new URL(a.href,location.href);if(url.origin!==location.origin||!['/','/about','/solutions','/ranks','/conduct','/contact','/home-backup','/terms','/privacy','/accessibility','/portal','/signup','/login','/join',...(site?.customPages||[]).map(p=>'/pages/'+p.slug)].includes(url.pathname)||url.hash)return;e.preventDefault();history.pushState({},'',url.pathname+url.search);route=location.pathname.replace(/\/$/,'')||'/';$('#navlinks').classList.remove('open');$('#menu').setAttribute('aria-expanded','false');scrollTo({top:0,behavior:'instant'});render()});
 $('#menu').onclick=()=>{const open=$('#navlinks').classList.toggle('open');$('#menu').setAttribute('aria-expanded',String(open))};
 window.addEventListener('popstate',()=>{route=location.pathname.replace(/\/$/,'')||'/';render()});
 let ticking=false;function parallax(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;document.querySelectorAll('.parallax,.hero-art').forEach(el=>{const r=el.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const n=el.classList.contains('hero-art')?Math.min(65,scrollY*.12):Math.max(-24,Math.min(24,(innerHeight/2-r.top)*.045));el.style.setProperty('--parallax',n+'px')});const f=$('#footer');if(f){const r=f.getBoundingClientRect();f.style.setProperty('--footer-shift',Math.max(0,Math.min(18,r.top-innerHeight*.45)*.06)+'px')}}
@@ -130,20 +130,5 @@ fetch('/api/site').then(r=>{if(!r.ok)throw Error();return r.json()}).then(s=>{si
 })();
 </script>
 
-<audio id="zdia-music" src="/media/zdia-background.mp3" autoplay loop preload="auto" hidden></audio>
-<script>
-(() => {
-  const audio = document.getElementById('zdia-music');
-  audio.volume = 0.35;
-  const resume = () => {
-    if (audio.paused) audio.play().catch(() => {});
-  };
-  resume();
-  document.addEventListener('pointerdown', resume, {passive: true});
-  document.addEventListener('keydown', resume);
-  document.addEventListener('visibilitychange', () => {
-    if (!document.hidden) resume();
-  });
-})();
-</script>
+<script src="/assets/music.js" defer></script>
 </body></html>

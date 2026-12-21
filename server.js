@@ -35,7 +35,7 @@ const arr=(a,f)=>Array.isArray(a)&&a.length<=60&&a.every(f);
 if(d.contentVersion!==3||!['pillars','principles','promotion','promotionProcess','conductGroups'].every(k=>arr(d[k],x=>x&&txt(x.title,150)&&txt(x.text,3000)))||!['ranks','conduct'].every(k=>arr(d[k],x=>x&&txt(x.group,150)&&txt(x.title,150)&&txt(x.text,3000))))return false;
 if(!d.conduct.every(x=>d.conductGroups.some(g=>g.title===x.group)))return false;
 return arr(d.leaders,x=>x&&txt(x.name,100)&&txt(x.role,100)&&image(x.image)&&url(x.url))&&['programs','features','why','connected'].every(k=>arr(d[k],x=>x&&txt(x.title,150)&&txt(x.text,3000)))&&arr(d.links,x=>x&&txt(x.label,100)&&url(x.url))&&arr(d.policies,x=>x&&txt(x.title,100)&&url(x.url))&&Array.isArray(d.homeSections)&&d.homeSections.length===5&&new Set(d.homeSections.map(x=>x.id)).size===5&&d.homeSections.every(x=>['features','about','why','connected','recruitment'].includes(x.id)&&typeof x.visible==='boolean')}
-const assets=new Set(['wallpaper-poster.jpg','site-icon.png','hero.png','badge.png','mission.png','about.png','founder.png','blossom.png','placeholder.jpg']);
+const assets=new Set(['music.js','wallpaper-poster.jpg','site-icon.png','hero.png','badge.png','mission.png','about.png','founder.png','blossom.png','placeholder.jpg']);
 
 function engagementCookie(req,name){
  const token=crypto.createHmac('sha256',passHash).update('zdia-engagement:'+name).digest('hex');
@@ -54,7 +54,7 @@ if(m==='GET'&&p==='/fonts/montserrat.woff2'){res.writeHead(200,{'Content-Type':'
 if(m==='GET'&&p==='/media/zdia-background.mp3')return send(res,200,fs.readFileSync(path.join(root,'zdia-background.mp3')),'audio/mpeg');
 if(m==='GET'&&(pages.has(p)||/^\/pages\/[a-z0-9-]{1,80}$/.test(p)))return send(res,200,fs.readFileSync(path.join(root,'index.html')),'text/html; charset=utf-8');
 if(m==='GET'&&p==='/admin')return send(res,200,fs.readFileSync(path.join(root,'admin.html')),'text/html; charset=utf-8');
-if(m==='GET'&&p.startsWith('/assets/')){const f=p.slice(8);if(assets.has(f))return send(res,200,fs.readFileSync(path.join(root,f)),f.endsWith('.jpg')?'image/jpeg':'image/png')}
+if(m==='GET'&&p.startsWith('/assets/')){const f=p.slice(8);if(assets.has(f))return send(res,200,fs.readFileSync(path.join(root,f)),f.endsWith('.js')?'text/javascript; charset=utf-8':f.endsWith('.jpg')?'image/jpeg':'image/png')}
 
 if(m==='POST'&&(p==='/api/engagement/visit'||p==='/api/engagement/like')){
  if(!originOK(req))return send(res,403,{error:'Invalid origin'});
